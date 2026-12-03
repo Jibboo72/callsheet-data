@@ -340,6 +340,20 @@
    "team": "CLE"
   },
   {
+   "def_pass": -4.17,
+   "def_rush": 0.41,
+   "defense": -1.88,
+   "off_pass": -3.71,
+   "off_rush": 0.2,
+   "offense": -2.11,
+   "qb": "J.Brissett",
+   "qb_adj": -0.71,
+   "rank": 25,
+   "rating": -4.27,
+   "special": -0.27,
+   "team": "ARI"
+  },
+  {
    "def_pass": 0.51,
    "def_rush": -1.22,
    "defense": -0.35,
@@ -348,7 +362,7 @@
    "offense": -4.75,
    "qb": "A.Richardson",
    "qb_adj": -1.96,
-   "rank": 25,
+   "rank": 26,
    "rating": -5.1,
    "special": 0.01,
    "team": "IND"
@@ -362,7 +376,7 @@
    "offense": -5.8,
    "qb": "J.Milton",
    "qb_adj": -2.13,
-   "rank": 26,
+   "rank": 27,
    "rating": -5.55,
    "special": 0.12,
    "team": "PHI"
@@ -376,24 +390,10 @@
    "offense": -5.8,
    "qb": "S.Rattler",
    "qb_adj": -3.23,
-   "rank": 27,
+   "rank": 28,
    "rating": -5.68,
    "special": -0.27,
    "team": "NO"
-  },
-  {
-   "def_pass": -4.17,
-   "def_rush": 0.41,
-   "defense": -1.88,
-   "off_pass": -6.0,
-   "off_rush": 0.2,
-   "offense": -4.4,
-   "qb": "C.Beck",
-   "qb_adj": -3.0,
-   "rank": 28,
-   "rating": -6.55,
-   "special": -0.27,
-   "team": "ARI"
   },
   {
    "def_pass": -7.66,
