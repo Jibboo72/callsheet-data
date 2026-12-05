@@ -340,20 +340,6 @@
    "team": "CLE"
   },
   {
-   "def_pass": -4.03,
-   "def_rush": 0.32,
-   "defense": -1.86,
-   "off_pass": -3.74,
-   "off_rush": 0.25,
-   "offense": -2.12,
-   "qb": "J.Brissett",
-   "qb_adj": -0.75,
-   "rank": 25,
-   "rating": -4.24,
-   "special": -0.26,
-   "team": "ARI"
-  },
-  {
    "def_pass": 0.55,
    "def_rush": -1.17,
    "defense": -0.31,
@@ -362,7 +348,7 @@
    "offense": -4.64,
    "qb": "A.Richardson",
    "qb_adj": -1.97,
-   "rank": 26,
+   "rank": 25,
    "rating": -4.94,
    "special": 0.01,
    "team": "IND"
@@ -376,7 +362,7 @@
    "offense": -5.65,
    "qb": "J.Milton",
    "qb_adj": -2.12,
-   "rank": 27,
+   "rank": 26,
    "rating": -5.44,
    "special": 0.12,
    "team": "PHI"
@@ -390,10 +376,24 @@
    "offense": -5.7,
    "qb": "S.Rattler",
    "qb_adj": -3.23,
-   "rank": 28,
+   "rank": 27,
    "rating": -5.59,
    "special": -0.25,
    "team": "NO"
+  },
+  {
+   "def_pass": -4.03,
+   "def_rush": 0.32,
+   "defense": -1.86,
+   "off_pass": -5.25,
+   "off_rush": 0.25,
+   "offense": -3.63,
+   "qb": "K.Slovis",
+   "qb_adj": -2.26,
+   "rank": 28,
+   "rating": -5.75,
+   "special": -0.26,
+   "team": "ARI"
   },
   {
    "def_pass": -7.41,
