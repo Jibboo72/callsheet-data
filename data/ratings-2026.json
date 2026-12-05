@@ -368,6 +368,20 @@
    "team": "PHI"
   },
   {
+   "def_pass": -2.12,
+   "def_rush": -0.89,
+   "defense": -1.51,
+   "off_pass": -6.52,
+   "off_rush": -0.66,
+   "offense": -4.01,
+   "qb": "J.Herbert",
+   "qb_adj": -0.83,
+   "rank": 27,
+   "rating": -5.58,
+   "special": -0.07,
+   "team": "LAC"
+  },
+  {
    "def_pass": 0.06,
    "def_rush": 0.66,
    "defense": 0.36,
@@ -376,7 +390,7 @@
    "offense": -5.7,
    "qb": "S.Rattler",
    "qb_adj": -3.23,
-   "rank": 27,
+   "rank": 28,
    "rating": -5.59,
    "special": -0.25,
    "team": "NO"
@@ -390,7 +404,7 @@
    "offense": -3.63,
    "qb": "K.Slovis",
    "qb_adj": -2.26,
-   "rank": 28,
+   "rank": 29,
    "rating": -5.75,
    "special": -0.26,
    "team": "ARI"
@@ -404,7 +418,7 @@
    "offense": -2.57,
    "qb": "C.Ward",
    "qb_adj": -1.89,
-   "rank": 29,
+   "rank": 30,
    "rating": -6.53,
    "special": -0.09,
    "team": "TEN"
@@ -418,24 +432,10 @@
    "offense": -3.97,
    "qb": "F.Mendoza",
    "qb_adj": -2.45,
-   "rank": 30,
+   "rank": 31,
    "rating": -6.85,
    "special": 0.26,
    "team": "LV"
-  },
-  {
-   "def_pass": -2.12,
-   "def_rush": -0.89,
-   "defense": -1.51,
-   "off_pass": -8.57,
-   "off_rush": -0.66,
-   "offense": -6.06,
-   "qb": "D.Uiagalelei",
-   "qb_adj": -2.88,
-   "rank": 31,
-   "rating": -7.63,
-   "special": -0.07,
-   "team": "LAC"
   },
   {
    "def_pass": -1.71,
