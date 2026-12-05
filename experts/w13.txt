@@ -1,0 +1,368 @@
+# Week 13 2026. Fri Dec 4 run (scheduled). KC-LAR played Thu Dec 3 (final 17-10 KC). Sun Dec 6: 12 games; DAL-SEA Mon Dec 7.
+# Byes: BAL, IND, LV, NYJ.
+# Skipped: RotoWire BtB (Whalen in staff grid). CBS grid page not found; used CBS Week 13 expert-picks article table (Dajani, Dec 4) for Sun/Mon sides; KC-LAR from Prisco/Sullivan/Dubin own columns. Not tracked: Jordan Dajani (CBS), Zach Reger (SBD human).
+game KC-LAR 2026-12-03 17 10
+game DET-ATL 2026-12-06
+game JAX-CHI 2026-12-06
+game CIN-CLE 2026-12-06
+game WAS-TEN 2026-12-06
+game GB-NO 2026-12-06
+game SF-NYG 2026-12-06
+game LAC-TB 2026-12-06
+game MIA-DEN 2026-12-06
+game PHI-ARI 2026-12-06
+game CAR-MIN 2026-12-06
+game BUF-NE 2026-12-06
+game HOU-PIT 2026-12-06
+game DAL-SEA 2026-12-07
+
+# CBS Sports expert ATS table, in the article "NFL Week 13 expert picks, predictions, best bets" (Jordan Dajani), Dec 4 2026 7:35am ET; lines are the table spreads (SportsLine consensus). 13 Sunday/Monday games; KC-LAR is not in the table. Experts: Prisco, Dubin, Wilson, Breech, Sullivan, Richard, Eisenberg. No records printed. Search did not return the cbssports.com/nfl/picks/experts grid page. Pick columns were read from the table layout and checked against Sullivan's own article (12/12 match) and Dubin's (5/5 match). Prisco's BUF-NE side here (BUF) differs from what his score implies in his own column (BUF 29-20 vs -9.5 = NE); the table is used.
+grp CIN-CLE CIN -7 | pete-prisco:CIN jared-dubin:CIN ryan-wilson:CIN john-breech:CLE tyler-sullivan:CLE dave-richard:CLE jamey-eisenberg:CLE
+grp DET-ATL DET -5.5 | pete-prisco:ATL jared-dubin:DET ryan-wilson:DET john-breech:DET tyler-sullivan:DET dave-richard:DET jamey-eisenberg:DET
+grp GB-NO GB -7 | pete-prisco:GB jared-dubin:GB ryan-wilson:GB john-breech:GB tyler-sullivan:GB dave-richard:GB jamey-eisenberg:NO
+grp JAX-CHI CHI -3.5 | pete-prisco:CHI jared-dubin:CHI ryan-wilson:CHI john-breech:CHI tyler-sullivan:CHI dave-richard:CHI jamey-eisenberg:JAX
+grp LAC-TB TB -7 | pete-prisco:LAC jared-dubin:LAC ryan-wilson:LAC john-breech:TB tyler-sullivan:TB dave-richard:TB jamey-eisenberg:LAC
+grp SF-NYG SF -6.5 | pete-prisco:NYG jared-dubin:SF ryan-wilson:NYG john-breech:NYG tyler-sullivan:SF dave-richard:NYG jamey-eisenberg:NYG
+grp WAS-TEN WAS -5.5 | pete-prisco:TEN jared-dubin:TEN ryan-wilson:WAS john-breech:TEN tyler-sullivan:TEN dave-richard:TEN jamey-eisenberg:TEN
+grp MIA-DEN DEN -15 | pete-prisco:DEN jared-dubin:MIA ryan-wilson:MIA john-breech:MIA tyler-sullivan:DEN dave-richard:MIA jamey-eisenberg:MIA
+grp PHI-ARI PHI -4.5 | pete-prisco:PHI jared-dubin:PHI ryan-wilson:PHI john-breech:PHI tyler-sullivan:PHI dave-richard:PHI jamey-eisenberg:PHI
+grp BUF-NE BUF -9.5 | pete-prisco:BUF jared-dubin:BUF ryan-wilson:NE john-breech:BUF tyler-sullivan:NE dave-richard:BUF jamey-eisenberg:NE
+grp CAR-MIN MIN -6.5 | pete-prisco:CAR jared-dubin:CAR ryan-wilson:CAR john-breech:MIN tyler-sullivan:MIN dave-richard:CAR jamey-eisenberg:CAR
+grp HOU-PIT HOU -2.5 | pete-prisco:PIT jared-dubin:HOU ryan-wilson:PIT john-breech:HOU tyler-sullivan:PIT dave-richard:PIT jamey-eisenberg:PIT
+grp DAL-SEA SEA -6.5 | pete-prisco:SEA jared-dubin:DAL ryan-wilson:SEA john-breech:SEA tyler-sullivan:SEA dave-richard:SEA jamey-eisenberg:DAL
+
+# CBS Sports, Pete Prisco, "Prisco's Week 13 NFL picks", Dec 2 2026 6:00am ET (before KC-LAR kickoff); his own lines; picks are straight-up with scores. Season ATS 80-93-5 and SU 114-63-1; last week 5-9-2 ATS, 10-6 SU. Used only for his KC-LAR side (worked out from his score: KC 20-16 vs KC -2.5) and his scores. His Sunday/Monday ATS sides come from the table above.
+pick pete-prisco KC-LAR KC -2.5
+
+# CBS Sports, Tyler Sullivan, "NFL Week 13 expert picks, best bets: Vikings cool off Panthers...", Dec 2 2026 7:30am ET (before KC-LAR kickoff); DraftKings lines. All 14 games. 2026 records: ATS 86-87-3, ML 119-58-1, Locks of the Week 32-26-2. Used for his KC-LAR pick and his scores; his other ATS sides match the table above.
+pick tyler-sullivan KC-LAR LAR +2.5
+
+# CBS Sports, "NFL Week 13 picks: Our experts face off..." (Jordan Dajani vs Jared Dubin), Dec 3 2026 8:43am ET (before KC-LAR kickoff); DraftKings lines as of Dec 2. 7 games (KC-LAR, JAX-CHI, CIN-CLE, SF-NYG, CAR-MIN, HOU-PIT, DAL-SEA). No records printed. Used for Dubin's KC-LAR pick and his scores; his other sides match the table above. Dajani's picks are left out because he is not on the expert list.
+pick jared-dubin KC-LAR KC -2.5
+
+# Bleacher Report, "Bleacher Report's Expert Week 13 2026 NFL Picks" (Moe Moton byline; Moton, Davenport, Gagnon, Hanford, Knox, Sobleski, O'Donnell), Dec 3 2026 (no time shown; lines are FanDuel as of Wed Dec 2 4pm ET, so KC-LAR is assumed to be before kickoff). All 14 games. ATS standings through 12 weeks: Moton 100-76-3, Knox 88-88-3, Hanford 84-92-3, Davenport 84-92-3, O'Donnell 80-96-3, Sobleski 79-97-3, Gagnon 78-98-3; lone-wolf picks 19-19-1. No weekly records and no exact scores.
+grp KC-LAR KC -2.5 | gary-davenport:KC brad-gagnon:KC kris-knox:KC moe-moton:KC wes-odonnell:KC ian-hanford:LAR brent-sobleski:LAR
+grp JAX-CHI CHI -3.5 | gary-davenport:CHI brad-gagnon:CHI ian-hanford:CHI kris-knox:CHI moe-moton:CHI wes-odonnell:JAX brent-sobleski:JAX
+grp WAS-TEN WAS -5.5 | brad-gagnon:WAS kris-knox:WAS gary-davenport:TEN ian-hanford:TEN moe-moton:TEN wes-odonnell:TEN brent-sobleski:TEN
+grp LAC-TB TB -6.5 | gary-davenport:TB kris-knox:TB moe-moton:TB wes-odonnell:TB brent-sobleski:TB brad-gagnon:LAC ian-hanford:LAC
+grp DET-ATL DET -4.5 | gary-davenport:DET brad-gagnon:DET ian-hanford:DET kris-knox:DET moe-moton:DET brent-sobleski:DET wes-odonnell:ATL
+grp CIN-CLE CIN -7.5 | gary-davenport:CIN kris-knox:CIN brad-gagnon:CLE ian-hanford:CLE moe-moton:CLE wes-odonnell:CLE brent-sobleski:CLE
+grp GB-NO GB -6.5 | moe-moton:GB gary-davenport:GB brad-gagnon:GB ian-hanford:GB kris-knox:GB brent-sobleski:GB wes-odonnell:GB
+grp SF-NYG SF -5.5 | kris-knox:SF moe-moton:SF brent-sobleski:SF gary-davenport:NYG brad-gagnon:NYG ian-hanford:NYG wes-odonnell:NYG
+grp PHI-ARI PHI -4.5 | moe-moton:PHI gary-davenport:PHI brad-gagnon:PHI ian-hanford:PHI kris-knox:PHI brent-sobleski:PHI wes-odonnell:PHI
+grp MIA-DEN DEN -15.5 | gary-davenport:DEN brad-gagnon:DEN kris-knox:DEN wes-odonnell:DEN ian-hanford:MIA moe-moton:MIA brent-sobleski:MIA
+grp CAR-MIN MIN -6.5 | ian-hanford:MIN kris-knox:MIN wes-odonnell:MIN gary-davenport:CAR brad-gagnon:CAR moe-moton:CAR brent-sobleski:CAR
+grp BUF-NE BUF -9.5 | gary-davenport:BUF ian-hanford:BUF kris-knox:BUF wes-odonnell:BUF brad-gagnon:NE moe-moton:NE brent-sobleski:NE
+grp HOU-PIT HOU -3 | ian-hanford:HOU wes-odonnell:HOU brent-sobleski:HOU gary-davenport:PIT brad-gagnon:PIT kris-knox:PIT moe-moton:PIT
+grp DAL-SEA SEA -6.5 | brad-gagnon:SEA wes-odonnell:SEA gary-davenport:DAL ian-hanford:DAL kris-knox:DAL moe-moton:DAL brent-sobleski:DAL
+
+# Yahoo Sports, Frank Schwab, "Week 13 NFL picks against the spread, predictions for every game: Bears and Jaguars meet in an unlikely marquee matchup", Thu Dec 3 2026 2:26 PM UTC (before KC-LAR kickoff); his own lines, book not named. All 14 games. Season 83-96-6 ATS; last week 9-4-3. No score predictions.
+pick frank-schwab JAX-CHI CHI -3
+pick frank-schwab KC-LAR KC -2
+pick frank-schwab LAC-TB TB -6.5
+pick frank-schwab WAS-TEN TEN +4.5
+pick frank-schwab CIN-CLE CLE +7
+pick frank-schwab DET-ATL DET -5.5
+pick frank-schwab SF-NYG NYG +6.5
+pick frank-schwab GB-NO GB -6
+pick frank-schwab MIA-DEN MIA +16.5
+pick frank-schwab PHI-ARI PHI -4.5
+pick frank-schwab BUF-NE BUF -9.5
+pick frank-schwab CAR-MIN CAR +7
+pick frank-schwab HOU-PIT HOU -2.5
+pick frank-schwab DAL-SEA SEA -6.5
+
+# Athlon Sports "Week 13 NFL Picks: Expert Picks Against the Spread for Every Game" (by Craig Ellenport) — experts cory-bonini, luke-easterling, craig-ellenport, doug-farrar; book not named (lines as printed in game headings, away team spread); published Dec 3, 2026 12:30 UTC (before KC-LAR kickoff); 14/14 games; no expert records printed; read fully (verified with a second verbatim pass)
+grp KC-LAR KC -2.5 | cory-bonini:KC luke-easterling:KC craig-ellenport:KC doug-farrar:LAR
+grp SF-NYG SF -5.5 | cory-bonini:SF luke-easterling:SF craig-ellenport:NYG doug-farrar:SF
+grp CIN-CLE CIN -7.5 | cory-bonini:CIN luke-easterling:CIN craig-ellenport:CIN doug-farrar:CIN
+grp LAC-TB LAC +6.5 | cory-bonini:TB luke-easterling:LAC craig-ellenport:LAC doug-farrar:TB
+grp WAS-TEN WAS -5.5 | cory-bonini:TEN luke-easterling:WAS craig-ellenport:WAS doug-farrar:WAS
+grp JAX-CHI JAX +3.5 | cory-bonini:CHI luke-easterling:CHI craig-ellenport:CHI doug-farrar:CHI
+grp DET-ATL DET -5.5 | cory-bonini:DET luke-easterling:DET craig-ellenport:DET doug-farrar:DET
+grp GB-NO GB -6.5 | cory-bonini:GB luke-easterling:GB craig-ellenport:GB doug-farrar:GB
+grp MIA-DEN MIA +15.5 | cory-bonini:DEN luke-easterling:DEN craig-ellenport:DEN doug-farrar:MIA
+grp PHI-ARI PHI -4.5 | cory-bonini:PHI luke-easterling:PHI craig-ellenport:PHI doug-farrar:PHI
+grp BUF-NE BUF -9.5 | cory-bonini:BUF luke-easterling:BUF craig-ellenport:BUF doug-farrar:NE
+grp CAR-MIN CAR +6.5 | cory-bonini:CAR luke-easterling:MIN craig-ellenport:MIN doug-farrar:MIN
+grp HOU-PIT HOU -3 | cory-bonini:PIT luke-easterling:HOU craig-ellenport:HOU doug-farrar:HOU
+grp DAL-SEA DAL +6.5 | cory-bonini:DAL luke-easterling:SEA craig-ellenport:SEA doug-farrar:SEA
+
+# RotoWire "NFL Staff Picks: Week 13 Winners & Predictions" — jeff-erickson, scott-pianowski, nick-whalen, jim-coventry, ian-hartitz; BetMGM lines; published Dec 2, 2026; 14/14 games; 2026 ATS season records: Erickson 76-96-7, Pianowski 85-87-7, Whalen 80-92-7, Coventry 88-84-7, Hartitz 87-85-7 (Week 12: Erickson 5-8-3, Pianowski 7-6-3, Whalen 6-7-3, Coventry 10-3-3, Hartitz 6-7-3); best bets: Erickson DET, Pianowski PIT, Whalen CHI, Coventry CHI, Hartitz HOU; read fully
+grp KC-LAR KC -2 | jeff-erickson:LAR scott-pianowski:KC nick-whalen:KC jim-coventry:KC ian-hartitz:LAR
+grp DET-ATL DET -5.5 | jeff-erickson:DET scott-pianowski:DET nick-whalen:ATL jim-coventry:DET ian-hartitz:DET
+grp JAX-CHI JAX +3.5 | jeff-erickson:CHI scott-pianowski:JAX nick-whalen:CHI jim-coventry:CHI ian-hartitz:CHI
+grp CIN-CLE CIN -6.5 | jeff-erickson:CLE scott-pianowski:CLE nick-whalen:CIN jim-coventry:CIN ian-hartitz:CIN
+grp GB-NO GB -6.5 | jeff-erickson:NO scott-pianowski:GB nick-whalen:GB jim-coventry:GB ian-hartitz:GB
+grp SF-NYG SF -6.5 | jeff-erickson:SF scott-pianowski:NYG nick-whalen:NYG jim-coventry:SF ian-hartitz:SF
+grp LAC-TB LAC +7 | jeff-erickson:LAC scott-pianowski:TB nick-whalen:LAC jim-coventry:LAC ian-hartitz:TB
+grp WAS-TEN WAS -4.5 | jeff-erickson:TEN scott-pianowski:TEN nick-whalen:TEN jim-coventry:TEN ian-hartitz:TEN
+grp PHI-ARI PHI -4.5 | jeff-erickson:PHI scott-pianowski:PHI nick-whalen:PHI jim-coventry:PHI ian-hartitz:PHI
+grp MIA-DEN MIA +16.5 | jeff-erickson:DEN scott-pianowski:MIA nick-whalen:MIA jim-coventry:MIA ian-hartitz:DEN
+grp CAR-MIN CAR +6.5 | jeff-erickson:MIN scott-pianowski:CAR nick-whalen:MIN jim-coventry:CAR ian-hartitz:MIN
+grp BUF-NE BUF -9.5 | jeff-erickson:BUF scott-pianowski:NE nick-whalen:BUF jim-coventry:BUF ian-hartitz:BUF
+grp HOU-PIT HOU -2.5 | jeff-erickson:PIT scott-pianowski:PIT nick-whalen:HOU jim-coventry:HOU ian-hartitz:HOU
+grp DAL-SEA DAL +6.5 | jeff-erickson:SEA scott-pianowski:SEA nick-whalen:DAL jim-coventry:SEA ian-hartitz:DAL
+
+# RotoWire "Beating the Book" Week 13 (Nick Whalen) — SKIPPED: Whalen is in the Staff Picks grid above (one pick per expert per game)
+
+# Covers "NFL Picks Against the Spread for Every Week 13 Game" — chris-vasile; Kalshi lines; dated Dec 3, 2026 08:10 AM ET (updated; before KC-LAR kickoff); 14/14 games; no records printed; read fully
+pick chris-vasile KC-LAR LAR +2.5
+pick chris-vasile WAS-TEN TEN +4.5
+pick chris-vasile GB-NO GB -6.5
+pick chris-vasile SF-NYG NYG +6.5
+pick chris-vasile JAX-CHI JAX +3.5
+pick chris-vasile LAC-TB LAC +7.5
+pick chris-vasile DET-ATL DET -5.5
+pick chris-vasile CIN-CLE CIN -6.5
+pick chris-vasile PHI-ARI ARI +4.5
+pick chris-vasile MIA-DEN DEN -16.5
+pick chris-vasile BUF-NE BUF -9.5
+pick chris-vasile CAR-MIN CAR +6.5
+pick chris-vasile HOU-PIT PIT +2.5
+pick chris-vasile DAL-SEA DAL +6.5
+
+# Fantasy Alarm - Bryan Derr - "2026 NFL Week 13 Picks Against The Spread" - DraftKings lines - published Dec 2, 2026 - 14/14 games - no records printed - last ~1k chars of page (footer) not read
+pick bryan-derr KC-LAR LAR 2.5
+pick bryan-derr CIN-CLE CIN -6.5
+pick bryan-derr DET-ATL DET -5.5
+pick bryan-derr GB-NO GB -6.5
+pick bryan-derr JAX-CHI JAX 3.5
+pick bryan-derr LAC-TB TB -7
+pick bryan-derr SF-NYG SF -6.5
+pick bryan-derr WAS-TEN TEN 4.5
+pick bryan-derr MIA-DEN MIA 16.5
+pick bryan-derr PHI-ARI PHI -4.5
+pick bryan-derr BUF-NE BUF -9.5
+pick bryan-derr CAR-MIN CAR 6.5
+pick bryan-derr HOU-PIT HOU -2.5
+pick bryan-derr DAL-SEA SEA -6.5
+# Sports Betting Dime - Sascha Paruk (SBD A.I. prediction model) - "NFL Week 13 Picks Against the Spread - Early ATS Lines to Target" - best-available lines as of Nov 29 (Novig/Polymarket/DraftKings) - published Nov 29, 2026 8:54pm ET - 14/14 games - no model ATS record printed (separate SBD moneyline-model article Dec 1 cites +14.55u season, -2.15u Week 12) - note: JAX-CHI and SF-NYG rationale text mentions different numbers than the table; table values used
+pick sbd-model KC-LAR LAR 1.5
+pick sbd-model WAS-TEN WAS -5.5
+pick sbd-model GB-NO GB -5.5
+pick sbd-model JAX-CHI JAX 3.5
+pick sbd-model SF-NYG NYG 6
+pick sbd-model LAC-TB TB -6.5
+pick sbd-model DET-ATL DET -4.5
+pick sbd-model PHI-ARI PHI -3.5
+pick sbd-model CIN-CLE CIN -5.5
+pick sbd-model MIA-DEN MIA 14.5
+pick sbd-model BUF-NE BUF -10.5
+pick sbd-model CAR-MIN MIN -4.5
+pick sbd-model HOU-PIT PIT 3
+pick sbd-model DAL-SEA DAL 6.5
+# ProFootballTalk (NBC Sports) - Mike Florio - "PFT's Week 13 2026 NFL picks" - score predictions, no lines - published Dec 3, 2026 1:25pm ET (before TNF kickoff) - 14/14 games - records: last week 10-6, season 112-66-1
+score mike-florio KC-LAR KC 24 21
+score mike-florio DET-ATL DET 30 21
+score mike-florio JAX-CHI CHI 17 13
+score mike-florio CIN-CLE CIN 27 17
+score mike-florio GB-NO GB 24 16
+score mike-florio SF-NYG NYG 24 21
+score mike-florio LAC-TB TB 23 7
+score mike-florio WAS-TEN WAS 30 21
+score mike-florio PHI-ARI PHI 27 13
+score mike-florio MIA-DEN DEN 70 20
+score mike-florio CAR-MIN MIN 24 16
+score mike-florio BUF-NE BUF 34 20
+score mike-florio HOU-PIT PIT 17 10
+score mike-florio DAL-SEA SEA 34 20
+# Sports Illustrated - Iain MacMillan - "NFL Week 13 ATS Picks for Every Game (Bet Bills to Cover vs. Patriots in AFC East Clash)" - DraftKings lines - published Dec 3, 2026 18:00 UTC (1pm ET, before TNF kickoff) - 14/14 games - no records printed
+pick iain-macmillan KC-LAR LAR 2.5
+pick iain-macmillan DET-ATL DET -5.5
+pick iain-macmillan JAX-CHI JAX 3
+pick iain-macmillan CIN-CLE CIN -7
+pick iain-macmillan WAS-TEN WAS -4.5
+pick iain-macmillan GB-NO NO 6
+pick iain-macmillan SF-NYG SF -6.5
+pick iain-macmillan LAC-TB TB -6.5
+pick iain-macmillan MIA-DEN MIA 16.5
+pick iain-macmillan PHI-ARI PHI -4.5
+pick iain-macmillan CAR-MIN CAR 7
+pick iain-macmillan BUF-NE BUF -9.5
+pick iain-macmillan HOU-PIT HOU -2.5
+pick iain-macmillan DAL-SEA DAL 6.5
+
+# NFL.com "NFL Week 13 picks: Upset and score predictions" — bobby-kownack, brooke-cersosimo, dan-parr, gennaro-filice, jeremy-bergman; FanDuel lines locked 1:30 PM ET Thu Dec 3 2026 (publish date field blank on page; lock time precedes KC-LAR kickoff); 14/14 games, all 5 experts; score predictions (SU). Records as printed (unlabelled, likely season): Kownack SU 112-66-1 ATS 84-93-2; Cersosimo SU 110-68-1 ATS 84-93-2; Parr SU 119-59-1 ATS 82-95-2; Filice SU 115-63-1 ATS 81-96-2; Bergman SU 113-65-1 ATS 89-88-2; Consensus 75-27 SU, 12-13 ATS. No last-week records printed. Read fully (via WebFetch summary).
+score bobby-kownack KC-LAR KC 24 20
+score brooke-cersosimo KC-LAR KC 25 23
+score dan-parr KC-LAR LAR 23 21
+score gennaro-filice KC-LAR LAR 20 16
+score jeremy-bergman KC-LAR KC 20 16
+score bobby-kownack DET-ATL DET 26 20
+score brooke-cersosimo DET-ATL DET 28 21
+score dan-parr DET-ATL DET 32 24
+score gennaro-filice DET-ATL DET 38 20
+score jeremy-bergman DET-ATL DET 30 20
+score bobby-kownack JAX-CHI CHI 28 27
+score brooke-cersosimo JAX-CHI CHI 26 20
+score dan-parr JAX-CHI CHI 27 23
+score gennaro-filice JAX-CHI CHI 24 17
+score jeremy-bergman JAX-CHI JAX 20 16
+score bobby-kownack CIN-CLE CIN 24 16
+score brooke-cersosimo CIN-CLE CIN 25 19
+score dan-parr CIN-CLE CIN 25 17
+score gennaro-filice CIN-CLE CIN 19 13
+score jeremy-bergman CIN-CLE CIN 24 16
+score bobby-kownack WAS-TEN WAS 21 20
+score brooke-cersosimo WAS-TEN WAS 24 17
+score dan-parr WAS-TEN WAS 26 20
+score gennaro-filice WAS-TEN TEN 24 23
+score jeremy-bergman WAS-TEN WAS 33 24
+score bobby-kownack GB-NO GB 20 17
+score brooke-cersosimo GB-NO GB 27 16
+score dan-parr GB-NO GB 23 14
+score gennaro-filice GB-NO GB 31 14
+score jeremy-bergman GB-NO GB 31 17
+score bobby-kownack SF-NYG SF 23 17
+score brooke-cersosimo SF-NYG SF 24 20
+score dan-parr SF-NYG SF 26 18
+score gennaro-filice SF-NYG SF 26 23
+score jeremy-bergman SF-NYG SF 23 14
+score bobby-kownack LAC-TB TB 14 10
+score brooke-cersosimo LAC-TB TB 29 18
+score dan-parr LAC-TB TB 24 13
+score gennaro-filice LAC-TB TB 17 12
+score jeremy-bergman LAC-TB TB 30 16
+score bobby-kownack MIA-DEN DEN 24 13
+score brooke-cersosimo MIA-DEN DEN 23 16
+score dan-parr MIA-DEN DEN 24 6
+score gennaro-filice MIA-DEN DEN 23 7
+score jeremy-bergman MIA-DEN DEN 23 3
+score bobby-kownack PHI-ARI PHI 17 13
+score brooke-cersosimo PHI-ARI PHI 22 20
+score dan-parr PHI-ARI PHI 22 16
+score gennaro-filice PHI-ARI PHI 19 9
+score jeremy-bergman PHI-ARI PHI 20 13
+score bobby-kownack CAR-MIN CAR 26 23
+score brooke-cersosimo CAR-MIN MIN 30 20
+score dan-parr CAR-MIN MIN 27 21
+score gennaro-filice CAR-MIN MIN 22 17
+score jeremy-bergman CAR-MIN MIN 20 17
+score bobby-kownack BUF-NE BUF 28 15
+score brooke-cersosimo BUF-NE BUF 28 22
+score dan-parr BUF-NE BUF 31 20
+score gennaro-filice BUF-NE BUF 35 13
+score jeremy-bergman BUF-NE BUF 29 16
+score bobby-kownack HOU-PIT HOU 17 16
+score brooke-cersosimo HOU-PIT PIT 23 21
+score dan-parr HOU-PIT PIT 21 20
+score gennaro-filice HOU-PIT HOU 24 16
+score jeremy-bergman HOU-PIT PIT 18 16
+score bobby-kownack DAL-SEA SEA 35 30
+score brooke-cersosimo DAL-SEA SEA 27 23
+score dan-parr DAL-SEA SEA 30 24
+score gennaro-filice DAL-SEA SEA 33 20
+score jeremy-bergman DAL-SEA SEA 21 20
+
+# FanSided "NFL Week 13 picks and predictions, straight-up and ATS" — cody-williams; FanDuel lines; published Tue Dec 1 2026 5:08 PM EST; 14/14 games; season records 114-67 SU (last week 10-6), 82-95-4 ATS (last week 7-8-1). Read fully.
+pick cody-williams KC-LAR LAR 2.5
+pick cody-williams JAX-CHI JAX 3.5
+pick cody-williams WAS-TEN TEN 5.5
+pick cody-williams LAC-TB TB -6.5
+pick cody-williams DET-ATL ATL 5.5
+pick cody-williams CIN-CLE CIN -7.5
+pick cody-williams GB-NO GB -7.5
+pick cody-williams SF-NYG SF -5.5
+pick cody-williams PHI-ARI PHI -4.5
+pick cody-williams MIA-DEN MIA 15.5
+pick cody-williams CAR-MIN MIN -6.5
+pick cody-williams BUF-NE BUF -9.5
+pick cody-williams HOU-PIT PIT 3
+pick cody-williams DAL-SEA DAL 6.5
+
+# Sportsbook Review "NFL ATS Picks Week 13" — gary-pearson; book not named ("latest NFL odds"); picks submitted Dec 1 2026 7 AM ET, last updated Wed Dec 2 2026 11:00 AM EST; 14/14 games; no personal season record printed. Read fully.
+pick gary-pearson MIA-DEN DEN -15
+pick gary-pearson JAX-CHI CHI -3.5
+pick gary-pearson DET-ATL DET -4.5
+pick gary-pearson BUF-NE BUF -9.5
+pick gary-pearson KC-LAR LAR 2.5
+pick gary-pearson DAL-SEA SEA -6.5
+pick gary-pearson CIN-CLE CIN -7
+pick gary-pearson WAS-TEN WAS -5.5
+pick gary-pearson LAC-TB LAC 6.5
+pick gary-pearson GB-NO NO 7
+pick gary-pearson SF-NYG NYG 6
+pick gary-pearson PHI-ARI PHI -4.5
+pick gary-pearson CAR-MIN MIN -6.5
+pick gary-pearson HOU-PIT PIT 2.5
+
+# ESPN "Our guide to remaining NFL Week 13 games" (Pamela Maldonado, Eric Moody, Seth Walder + ESPN FPI); lines DraftKings; published Fri Dec 4 2026 6:00 AM ET; 13 Sun/Mon games (KC-LAR not previewed, and published after its kickoff); no expert records printed; read in full
+line DET-ATL DET -5.5
+score pamela-maldonado DET-ATL DET 31 20
+score eric-moody DET-ATL DET 31 24
+score seth-walder DET-ATL DET 27 20
+score espn-fpi DET-ATL DET 8.6 0
+line JAX-CHI CHI -3
+score pamela-maldonado JAX-CHI JAX 27 24
+score eric-moody JAX-CHI CHI 27 24
+score seth-walder JAX-CHI JAX 28 24
+score espn-fpi JAX-CHI JAX 0.8 0
+line CIN-CLE CIN -7
+score pamela-maldonado CIN-CLE CLE 21 20
+score eric-moody CIN-CLE CIN 24 17
+score seth-walder CIN-CLE CIN 20 13
+score espn-fpi CIN-CLE CIN 11.2 0
+line WAS-TEN WAS -3.5
+score pamela-maldonado WAS-TEN WAS 30 21
+score eric-moody WAS-TEN WAS 27 20
+score seth-walder WAS-TEN TEN 26 24
+score espn-fpi WAS-TEN WAS 3.4 0
+line GB-NO GB -5.5
+score pamela-maldonado GB-NO GB 24 16
+score eric-moody GB-NO GB 27 17
+score seth-walder GB-NO GB 27 23
+score espn-fpi GB-NO GB 6.4 0
+line SF-NYG SF -6.5
+score pamela-maldonado SF-NYG SF 24 17
+score eric-moody SF-NYG SF 27 20
+score seth-walder SF-NYG SF 25 18
+score espn-fpi SF-NYG SF 6.8 0
+line LAC-TB TB -6
+score pamela-maldonado LAC-TB TB 27 17
+score eric-moody LAC-TB TB 24 17
+score seth-walder LAC-TB TB 23 20
+score espn-fpi LAC-TB TB 6.9 0
+line MIA-DEN DEN -16.5
+score pamela-maldonado MIA-DEN DEN 24 7
+score eric-moody MIA-DEN DEN 27 10
+score seth-walder MIA-DEN DEN 23 16
+score espn-fpi MIA-DEN DEN 15 0
+line PHI-ARI PHI -4.5
+score pamela-maldonado PHI-ARI ARI 20 17
+score eric-moody PHI-ARI PHI 23 17
+score seth-walder PHI-ARI PHI 24 16
+score espn-fpi PHI-ARI PHI 2.8 0
+line CAR-MIN MIN -7
+score pamela-maldonado CAR-MIN CAR 20 17
+score eric-moody CAR-MIN MIN 24 20
+score seth-walder CAR-MIN MIN 23 9
+score espn-fpi CAR-MIN MIN 4.6 0
+line BUF-NE BUF -8.5
+score pamela-maldonado BUF-NE BUF 27 13
+score eric-moody BUF-NE BUF 27 17
+score seth-walder BUF-NE BUF 26 20
+score espn-fpi BUF-NE BUF 9.3 0
+line HOU-PIT HOU -2.5
+score pamela-maldonado HOU-PIT PIT 23 20
+score eric-moody HOU-PIT HOU 20 17
+score seth-walder HOU-PIT HOU 30 16
+score espn-fpi HOU-PIT PIT 0.8 0
+line DAL-SEA SEA -6.5
+score pamela-maldonado DAL-SEA SEA 31 24
+score eric-moody DAL-SEA SEA 28 24
+score seth-walder DAL-SEA DAL 30 20
+score espn-fpi DAL-SEA SEA 2.1 0
+
+# PhillyVoice "Week 13 NFL straight up, against the spread, and survivor pool picks" (Jimmy Kempski); lines as printed in article (book not named); published Thu Dec 3 2026 3:39 PM ET (before KC-LAR kickoff); all 14 games SU, selective ATS on 5 games; 2026 records: SU 114-65-1 (.636), ATS 31-33-3 (.485); last 11 seasons ATS 481-403-24 (.543); no survivor pick or week record printed
+pick jimmy-kempski KC-LAR LAR 2.5
+pick jimmy-kempski SF-NYG SF -5.5
+pick jimmy-kempski DET-ATL DET -4.5
+pick jimmy-kempski WAS-TEN WAS -3.5
+pick jimmy-kempski CAR-MIN CAR 7
+
+# The Ringer "The Best Bets of NFL Week 13" (Anthony Dabbundo); lines as quoted in article (book not named); published Thu Dec 3 2026 4:42 PM UTC; 4 full-game spread bets (skipped: HOU-PIT under, KC-LAR conditional under, DAL-SEA JSN prop, ATL team total, GB 1Q -1.5 consider, NYG +6.5 consider/conditional); records: 47-41-2 season, Favorite Five 31-28-1, Week 12 5-3-2
+pick anthony-dabbundo CIN-CLE CLE 7
+pick anthony-dabbundo BUF-NE BUF -9.5
+pick anthony-dabbundo CAR-MIN CAR 6.5
+pick anthony-dabbundo WAS-TEN TEN 4.5
