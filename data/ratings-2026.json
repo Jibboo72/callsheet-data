@@ -242,20 +242,6 @@
    "team": "PIT"
   },
   {
-   "def_pass": -0.96,
-   "def_rush": -0.62,
-   "defense": -0.79,
-   "off_pass": -0.8,
-   "off_rush": -0.46,
-   "offense": -0.86,
-   "qb": "J.Daniels",
-   "qb_adj": -0.45,
-   "rank": 18,
-   "rating": -1.49,
-   "special": 0.16,
-   "team": "WAS"
-  },
-  {
    "def_pass": 0.87,
    "def_rush": 0.19,
    "defense": 0.53,
@@ -264,7 +250,7 @@
    "offense": -2.09,
    "qb": "J.McCarthy",
    "qb_adj": -1.42,
-   "rank": 19,
+   "rank": 18,
    "rating": -1.52,
    "special": 0.03,
    "team": "NYG"
@@ -278,10 +264,24 @@
    "offense": -1.3,
    "qb": "J.Brissett",
    "qb_adj": -1.1,
-   "rank": 20,
+   "rank": 19,
    "rating": -2.18,
    "special": -0.32,
    "team": "BAL"
+  },
+  {
+   "def_pass": -0.96,
+   "def_rush": -0.62,
+   "defense": -0.79,
+   "off_pass": -1.55,
+   "off_rush": -0.46,
+   "offense": -1.61,
+   "qb": "M.Mariota",
+   "qb_adj": -1.2,
+   "rank": 20,
+   "rating": -2.24,
+   "special": 0.16,
+   "team": "WAS"
   },
   {
    "def_pass": -2.82,
@@ -312,20 +312,6 @@
    "team": "NE"
   },
   {
-   "def_pass": -1.0,
-   "def_rush": -0.7,
-   "defense": -0.85,
-   "off_pass": -4.9,
-   "off_rush": 1.44,
-   "offense": -2.32,
-   "qb": "M.Penix",
-   "qb_adj": -1.18,
-   "rank": 23,
-   "rating": -3.39,
-   "special": -0.22,
-   "team": "ATL"
-  },
-  {
    "def_pass": 2.15,
    "def_rush": 0.01,
    "defense": 1.08,
@@ -334,7 +320,7 @@
    "offense": -4.83,
    "qb": "S.Sanders",
    "qb_adj": -2.85,
-   "rank": 24,
+   "rank": 23,
    "rating": -3.87,
    "special": -0.12,
    "team": "CLE"
@@ -348,7 +334,7 @@
    "offense": -4.64,
    "qb": "A.Richardson",
    "qb_adj": -1.97,
-   "rank": 25,
+   "rank": 24,
    "rating": -4.94,
    "special": 0.01,
    "team": "IND"
@@ -362,10 +348,24 @@
    "offense": -5.65,
    "qb": "J.Milton",
    "qb_adj": -2.12,
-   "rank": 26,
+   "rank": 25,
    "rating": -5.44,
    "special": 0.12,
    "team": "PHI"
+  },
+  {
+   "def_pass": -1.0,
+   "def_rush": -0.7,
+   "defense": -0.85,
+   "off_pass": -7.01,
+   "off_rush": 1.44,
+   "offense": -4.43,
+   "qb": "C.Rush",
+   "qb_adj": -3.29,
+   "rank": 26,
+   "rating": -5.5,
+   "special": -0.22,
+   "team": "ATL"
   },
   {
    "def_pass": -2.12,
