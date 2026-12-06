@@ -20,6 +20,11 @@ WHY THIS ANGLE
   test used the wind measured at kickoff; this module re-checks it with
   Open-Meteo, the same source the live forecast uses.)
 
+HOURLY (2026-12-05)
+  Each outdoor game also carries `hr`: the forecast hour by hour from an
+  hour before kickoff to four hours after (see hours()), drawn as a strip
+  in the app's game cards.
+
 POINTS (2026-11-11)
   Each forecast game also gets `pts` (points weather takes off the total,
   rain weighted by its chance), `p_rain`, `pass_pct` (expected change in
@@ -159,6 +164,32 @@ def window(frame, kickoff):
     return out
 
 
+def hours(frame, kickoff, before=1, after=4):
+    """Hour-by-hour forecast around kickoff (2026-12-05: shown in the app's
+    game cards): one entry per hour from `before` hours ahead of kickoff to
+    `after` hours after. t = hour (UTC), f = temp F, w = wind mph,
+    g = gusts mph, p = rain inches that hour, pp = chance of rain %,
+    s = snow inches (only when > 0)."""
+    if frame is None or pd.isna(kickoff):
+        return None
+    k = pd.Timestamp(kickoff)
+    k = (k.tz_localize("UTC") if k.tzinfo is None else k.tz_convert("UTC")).floor("h")
+    w = frame[(frame.index >= k - pd.Timedelta(hours=before)) & (frame.index <= k + pd.Timedelta(hours=after))]
+    num = lambda v, nd=0: None if v is None or pd.isna(v) else (round(float(v), nd) if nd else int(round(float(v))))
+    out = []
+    for t, r in w.iterrows():
+        if pd.isna(r.get("wind_speed_10m")):
+            continue
+        h = dict(t=t.strftime("%Y-%m-%dT%H:%MZ"), f=num(r.get("temperature_2m")), w=num(r.get("wind_speed_10m")),
+                 g=num(r.get("wind_gusts_10m")), p=num(r.get("precipitation"), 2),
+                 pp=num(r.get("precipitation_probability")))
+        sn = num(r.get("snowfall"), 2)
+        if sn:
+            h["s"] = sn
+        out.append({k2: v for k2, v in h.items() if v is not None})
+    return out or None
+
+
 # --------------------------------------------------------------------------
 # weather in POINTS (2026-11-11)
 # --------------------------------------------------------------------------
@@ -288,6 +319,9 @@ def forecast(season, days=8):
             wx["flags"] = flags(wx, forecast=True)
             wx.update(weather_points(wx, "nfl", forecast=True))
             wx["kick"] = r.kick.strftime("%Y-%m-%dT%H:%MZ")
+            hr = hours(fr, r.kick)
+            if hr:
+                wx["hr"] = hr
             out["nfl"][r.game_id] = wx
     for r, v in rows:
         if r.game_id not in out["nfl"]:
@@ -325,6 +359,9 @@ def forecast(season, days=8):
         if wx:
             wx["flags"] = flags(wx, forecast=True)
             wx.update(weather_points(wx, "cfb", forecast=True))
+            hr = hours(fr, kick)
+            if hr:
+                wx["hr"] = hr
             out["cfb"][gid] = wx
     nf = sum(1 for x in out["nfl"].values() if x.get("flags"))
     cf = sum(1 for x in out["cfb"].values() if x.get("flags"))

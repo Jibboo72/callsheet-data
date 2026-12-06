@@ -94,6 +94,17 @@ body{
   padding:0 0 110px;-webkit-text-size-adjust:100%;
 }
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+/* hour-by-hour weather strip in game cards */
+.wxh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(46px,1fr);gap:3px;margin:6px 0 0;overflow-x:auto;scrollbar-width:none}
+.wxh::-webkit-scrollbar{display:none}
+.wxh .c{position:relative;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px;padding:4px 2px 3px;text-align:center;font-size:11px;line-height:1.25;overflow:hidden;background:color-mix(in srgb,var(--stock-2) 70%,transparent)}
+.wxh .c.k{border-color:var(--ink);border-width:2px;padding:3px 1px 2px}
+.wxh .c .rb{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--hl-fade) 45%,transparent);z-index:0}
+.wxh .c>span{position:relative;z-index:1;display:block}
+.wxh .t{font-weight:700;font-size:10px;letter-spacing:.02em}
+.wxh .w.hi{color:var(--loss);font-weight:700}
+.wxh .r{font-size:10px;color:var(--ink-soft)}
+.wxh .r.hi{color:var(--ink);font-weight:700}
 
 header{border-bottom:3px solid var(--ink);padding:calc(env(safe-area-inset-top) + 14px) 0 10px;margin-bottom:14px}
 .hdr-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -3758,7 +3769,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-11-23 02:10 UTC';
+const BUILD_STAMP='2026-12-06 01:40 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
@@ -4522,6 +4533,25 @@ function wxLine(w){
   if(w.temp!=null)bits.push(`${Math.round(w.temp)}°F`);
   if(w.pts!=null&&w.pts<=-0.5)bits.push(`weather ${(+w.pts).toFixed(1)} pts on the total${w.pass_pct&&w.pass_pct<=-5?`, passing ${w.pass_pct}%`:''}`);
   return 'Forecast: '+bits.join(' · ');
+}
+/* Hour by hour (weather.py hours(), 2026-12-05): one cell per hour from an
+   hour before kickoff to four hours after. The kickoff hour is outlined;
+   the blue fill rises with the chance of rain that hour; wind 15+ mph is
+   red. Times are the phone's local time. */
+function wxHoursStrip(w){
+  if(!w||!Array.isArray(w.hr)||!w.hr.length)return '';
+  const kick=w.kick?Date.parse(w.kick):null;
+  const fmt=t=>{ const d=new Date(t); let h=d.getHours(); const ap=h<12?'a':'p'; h=h%12||12; return h+ap; };
+  const cells=w.hr.map(h=>{
+    const t=Date.parse(h.t), isK=kick!=null&&t<=kick&&kick<t+3600e3;
+    const pp=h.pp!=null?h.pp:((h.p||0)>=0.05?80:((h.p||0)>=0.01?40:0));
+    const wet=(h.s||0)>0?`${h.s}" snow`:((h.p||0)>=0.01?`${h.p}"`:(h.pp!=null?h.pp+'%':''));
+    const windy=(h.w||0)>=15||(h.g||0)>=30;
+    return `<div class="c${isK?' k':''}" title="${esc(new Date(t).toLocaleString())}"><div class="rb" style="height:${Math.min(100,Math.max(0,pp))}%"></div>
+      <span class="t">${isK?'KICK':fmt(t)}</span><span>${h.f!=null?h.f+'°':''}</span>
+      <span class="w${windy?' hi':''}">${h.w!=null?h.w:''}${h.g!=null&&h.g>=(h.w||0)+8?'/'+h.g:''}</span>
+      <span class="r${(h.p||0)>=0.05||(h.s||0)>0||pp>=60?' hi':''}">${esc(wet)}</span></div>`; }).join('');
+  return `<div class="wxh" aria-label="Hour-by-hour forecast">${cells}</div><div class="note" style="margin:2px 0 0;font-size:10px">Each box: hour · temp · wind mph (/gusts) · rain. Blue fill = chance of rain; red = 15+ mph wind.</div>`;
 }
 const wxTag=w=>w&&w.flags&&w.flags.length?w.flags.map(f=>f==='wind'?'WIND':(f==='snow'?'SNOW':'RAIN')).join(' + '):'';
 function weatherUndersBlock(games){
@@ -5854,6 +5884,7 @@ function renderSides(){
         ${tileCard?'':predBlock(g,cfb,fw)}
         ${played?`<div class="note" style="margin:8px 0 0">Final ${esc(g.away)} ${g.as} – ${esc(g.home)} ${g.hs} · total ${g.pts} ${g.total!=null?(g.pts>g.total?'(over)':'(under)'):''}</div>`:''}
         ${wx?`<div class="note" style="margin:6px 0 0">${wxFlag?`<span class="pill" style="background:var(--hl-fade);color:#0B1418;margin-right:6px">WEATHER UNDER · ${esc(wxFlag)}</span>`:''}${esc(wx)}</div>`:''}
+        ${fw&&!fw.indoor?wxHoursStrip(fw):''}
         <div class="add" style="border-top:0;padding:8px 0 0;grid-template-columns:1fr 1fr">
           <input data-gs="pick" data-g="${esc(g.id)}" placeholder="${cfb?`Bet — e.g. ${esc(g.home)} -7 or over 52.5`:`Bet — e.g. ${esc(g.home)} -3.5`}" style="grid-column:1/-1">
           <input data-gs="odds" data-g="${esc(g.id)}" placeholder="-110" inputmode="text" style="grid-column:1/-1">
