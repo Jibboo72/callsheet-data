@@ -469,6 +469,7 @@ code{font-family:var(--fm)}
 
 <nav class="tabs" role="tablist">
   <button role="tab" id="tabCards" aria-selected="true">Props</button>
+  <button role="tab" id="tabPlays" aria-selected="false" style="white-space:nowrap">Plays</button>
   <button role="tab" id="tabToday" aria-selected="false">Today</button>
   <button role="tab" id="tabSides" aria-selected="false">Sides</button>
   <button role="tab" id="tabRoster" aria-selected="false">Roster</button>
@@ -480,6 +481,10 @@ code{font-family:var(--fm)}
 <section id="paneCards">
   <div id="cats"></div>
   <p class="note">Tap the color chip to open a player. Tap the pick text to bench it — benched legs stay on the card but drop out of the slip math. Tap the band to collapse a market.</p>
+</section>
+
+<section id="panePlays" hidden>
+  <div id="playsBoard"></div>
 </section>
 
 <section id="paneToday" hidden>
@@ -3769,7 +3774,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-12-06 01:40 UTC';
+const BUILD_STAMP='2026-12-08 18:45 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
@@ -5324,6 +5329,185 @@ function todayCandidates(){
   });
   return out;
 }
+/* ---------------- Plays (2026-12-08) ----------------
+   Every bet the tested rules suggest for games that haven't kicked off,
+   in one list, each with exactly how to place it:
+     1. Weather unders   NFL, STRONG weather (nflTotalQualifiers rule)
+     2. NFL sides        model 2+ off the line, injuries not against (nflQualifiers)
+     3. A-grade TDs      Props board tier A, anytime TD
+     4. A-grade props    Props board tier A, everything else
+     5. College team-total fades   5+ off the book, bet the other side (cfbTTPicks)
+     6. College total fades        open rows of the split rule (fadeRows cfbSplit)
+   For each: the bet, the worst number and price still worth taking, the
+   stake, the best price on the board now, a Log button that records it in
+   Bank exactly (so auto-grading works), and a link to the game. Plays on one
+   game leaning the same way are flagged: they win or lose together. */
+const PLAY_JUICE={side:-110, total:-115, tt:-110};
+const _am=d=>d>=2?Math.round((d-1)*100):Math.round(-100/(d-1));
+const _amTxt=o=>o==null||o===''?'':(+o>0?'+':'')+Math.round(+o);
+const _half=x=>(x>0?'+':'')+(Math.round(x*2)/2).toFixed(1).replace(/\.0$/,'');
+function playsList(){
+  const now=Date.now(), out=[];
+  const todayIso=new Date().toLocaleDateString('en-CA');
+  const games=((S.games&&S.games.games)||[]).filter(g=>!('margin' in g)&&!g.mine&&String(g.date||'')>=todayIso);
+  const kick=g=>{ try{ return kickTs(g,'nfl'); }catch(e){ return Date.parse(String(g.date)+'T18:00:00Z'); } };
+  const nflStarted=g=>{ const t=kick(g); return t&&t<=now; };
+  // 1. weather unders
+  games.forEach(g=>{
+    if(nflStarted(g))return;
+    const w=S.wx&&S.wx.nfl?wxFor('nfl',g.id):null;
+    if(!(w&&w.flags&&w.flags.length&&(w.grade==null||w.grade==='strong')))return;
+    const ln=nflLines(g), tl=ln&&ln.total, book=(tl&&tl.line!=null)?+tl.line:(g.total!=null?+g.total:null); if(book==null)return;
+    out.push({sec:'wx',lg:'nfl',gid:g.id,t:kick(g),match:`${g.away} @ ${g.home}`,dir:-1,
+      bet:`Under ${book}`,desc:`Under ${book} ${g.away} @ ${g.home}`,mk:'total',kind:'side',odds:tl?tl.under:null,book:tl?'DraftKings':'',
+      units:1,how:`Under ${book} or higher, at ${_amTxt(PLAY_JUICE.total)} or better. If the total has dropped since this pull, recheck the forecast first.`,
+      why:`${wxTag(w)}${w.pts!=null?` · about ${Math.abs(w.pts).toFixed(1)} pts off the total`:''}${w.pop!=null?` · ${w.pop}% rain`:''}${w.wind!=null?` · ${Math.round(w.wind)} mph`:''}`});
+  });
+  // 2. NFL sides
+  const wkNow=games.length?Math.min(...games.map(g=>+g.wk||99)):99;
+  if(wkNow>4) games.forEach(g=>{
+    if(nflStarted(g)||g.proj==null)return;
+    const ln=nflLines(g), sp=ln&&ln.spread;
+    const dkHome=(sp&&sp.home!=null)?+sp.home:null, homeNum=dkHome!=null?dkHome:(g.spread!=null?-g.spread:null); if(homeNum==null)return;
+    const edge=g.proj+homeNum; if(Math.abs(edge)<2)return;
+    const ia=g.inj_adj!=null?+g.inj_adj:null, injAgree=ia==null?null:(Math.abs(ia)<0.3?0:(Math.sign(ia)===Math.sign(edge)?1:-1));
+    if(injAgree===-1)return;
+    const home=edge>0, team=home?g.home:g.away, num=home?homeNum:-homeNum, ae=Math.abs(edge);
+    const worst=Math.ceil((num-(ae-2))*2)/2;
+    const units=(ae>=3&&injAgree===1)?1.5:1;
+    out.push({sec:'side',lg:'nfl',gid:g.id,t:kick(g),match:`${g.away} @ ${g.home}`,dir:0,
+      bet:`${team} ${_half(num)}`,desc:`${team} ${_half(num)}`,mk:'side',kind:'side',odds:sp?(home?sp.home_odds:sp.away_odds):null,book:sp?'DraftKings':'',
+      units,how:`${team} ${_half(worst)} or better, at ${_amTxt(PLAY_JUICE.side)} or better. Worse than ${_half(worst)} and the edge is under 2 points — skip.`,
+      why:`model edge ${ae.toFixed(1)} pts${injAgree===1?' · injuries agree':''}`});
+  });
+  // 3 + 4. A-grade props (TDs and the rest)
+  try{
+    propBoard().forEach(r=>{
+      if(r.tier!=='A'||r.ns||r.wild||r.outlier)return;
+      const t=Date.parse(r.start||''); if(isNaN(t)||t<=now||t>now+8*864e5)return;
+      const td=r.mk==='td'&&r.side==='over'&&Math.abs(r.line-0.5)<0.01;
+      const lab=PMK[r.mk].label;
+      const what=td?'anytime TD':`${lab.toLowerCase()} ${r.side} ${r.line}`;
+      const minO=_am(1/Math.max(0.01,r.pb));
+      out.push({sec:td?'td':'prop',lg:'nfl',gid:r.E.gid,t,match:`${r.ga} @ ${r.gh}`,dir:r.side==='under'?-1:1,
+        bet:`${r.E.name} ${what}`,desc:`${r.E.name} ${what}`,who:r.E.name,pid:r.E.pid||null,
+        mk:td?'td':'other',kind:td?'side':'prop',odds:r.price,book:r.book,units:1,
+        how:`Single bet only, ${minO>0?'+':''}${minO} or ${minO>0?'longer':'better'} (below that the model has no edge). Check inactives ~90 min before kickoff.`,
+        why:`model ${(r.pb*100).toFixed(0)}% vs book ${(r.imp*100).toFixed(0)}%${r.script&&r.script!=='even'?' · '+scriptTxt(r.mk,r.script):''}`});
+    });
+  }catch(e){ console.warn('plays props',e); }
+  // 5. college team-total fades
+  const cg=((S.cfbr&&S.cfbr.games)||[]).filter(g=>g.hs==null&&!g.fcs&&gameDay(g,'cfb')>=todayIso);
+  const ckick=g=>{ try{ return kickTs(Object.assign({fromRatings:true},g),'cfb'); }catch(e){ return Date.parse(String(g.date)+'T17:00:00Z'); } };   // ratings-file kickoffs are Eastern
+  cg.forEach(g=>{
+    const t=ckick(g); if(t&&t<=now)return;
+    cfbTTPicks(g,null).forEach(p=>{
+      // fading a high model: the under qualifies while the line stays <= model-5;
+      // fading a low model: the over qualifies while the line stays >= model+5
+      const lim=p.bet==='Under'?Math.floor((p.model-TTF_GAP)*2)/2:Math.ceil((p.model+TTF_GAP)*2)/2;
+      const nb=v=>(+v).toFixed(1).replace(/\.0$/,'');
+      const X=g.px||{}, o=p.bet==='Under'?(p.sd==='h'?X.thu:X.tau):(p.sd==='h'?X.tho:X.tao);
+      out.push({sec:'tt',lg:'cfb',gid:g.id,t,match:`${g.away} @ ${g.home}`,dir:p.bet==='Under'?-1:1,
+        bet:`${p.team} team total ${p.bet} ${nb(p.book)}`,desc:`${p.team} TT ${p.bet.toLowerCase()} ${nb(p.book)}`,mk:'total',kind:'cfb',
+        odds:o!=null?o:null,book:o!=null?'DraftKings':'',units:1,
+        how:`${p.bet} at any line from ${nb(p.book)} ${p.bet==='Under'?'up':'down'} to ${nb(lim)}, at ${_amTxt(PLAY_JUICE.tt)} or better. ${p.bet==='Under'?`Above ${nb(lim)}`:`Below ${nb(lim)}`} the model is no longer 5 off — skip.${p.imp?' Your book’s team total isn’t in our feed yet; this number is implied from the spread and total, so check it.':''}`,
+        why:`model ${p.model.toFixed(1)}, ${Math.abs(p.gap).toFixed(1)} pts ${p.gap>0?'high':'low'} — fading it`});
+    });
+  });
+  // 6. college total fades (split rule)
+  try{
+    const G={}; cg.forEach(g=>G[String(g.id)]=g);
+    fadeRows('cfb','cfbSplit').open.forEach(r=>{
+      const g=G[r.id]; if(!g)return; const t=ckick(g); if(t&&t<=now)return;
+      // a fade (bet against the model) stops qualifying when the line moves
+      // toward the model; a follow only gets better as it moves away
+      const ou=r.bet, fade=(ou==='Under')===(+r.model>+r.book);
+      const lim=ou==='Under'?Math.floor((+r.model-FADE_GAP)*2)/2:Math.ceil((+r.model+FADE_GAP)*2)/2;
+      out.push({sec:'ctot',lg:'cfb',gid:g.id,t,match:`${g.away} @ ${g.home}`,dir:ou==='Under'?-1:1,
+        bet:`${ou} ${r.book}`,desc:`${ou} ${r.book} ${g.away} @ ${g.home}`,mk:'total',kind:'cfb',odds:r.odds,book:r.odds!=null?'DraftKings':'',units:1,
+        how:fade?`${ou} at any line from ${r.book} ${ou==='Under'?'up':'down'} to ${lim}, at ${_amTxt(PLAY_JUICE.total)} or better. ${ou==='Under'?'Above':'Below'} ${lim} the model is no longer 5 off — skip.`
+                :`${ou} ${r.book} ${ou==='Under'?'or higher':'or lower'}, at ${_amTxt(PLAY_JUICE.total)} or better.`,
+        why:`model ${(+r.model).toFixed(1)}${r.why?' · '+r.why:''}`});
+    });
+  }catch(e){}
+  // same-game, same-direction groups
+  const grp={};
+  out.forEach(p=>{ if(!p.dir)return; const k=p.lg+'|'+p.gid+'|'+p.dir; (grp[k]=grp[k]||[]).push(p); });
+  Object.values(grp).forEach(a=>{ if(a.length>=2)a.forEach(p=>p.stack=a.length); });
+  // already logged?
+  const bets=(BANKKEY().bets||[]);
+  out.forEach(p=>{ p.key=[p.sec,p.lg,p.gid,p.desc].join('|'); p.logged=bets.some(b=>b.play===p.key||(String(b.game||'')===String(p.gid)&&_nrm(String(b.desc||''))===_nrm(p.desc))); });
+  return out;
+}
+const PLAY_SECS=[
+  ['wx','Weather unders','NFL games with likely rain or 25+ mph wind. Rain games have finished about 5 points under the closing total since 2016.'],
+  ['side','NFL sides','Model 2+ points off the line, injuries not pushing the other way. Thin edge — best number matters.'],
+  ['td','A-grade anytime TDs','Tier A on the Props board. Long odds: most lose, the winners pay for them. +15.9 units this season.'],
+  ['prop','A-grade props','Tier A props other than anytime TD.'],
+  ['tt','College team-total fades','Model 5+ off the book’s team total: bet the other side. 31-16 this season.'],
+  ['ctot','College total fades','Model 5+ off the game total: fade it in conference and late-season games.']];
+function renderPlays(){
+  const host=document.getElementById('playsBoard'); if(!host)return;
+  let P=[]; try{ P=playsList(); }catch(e){ console.error(e); }
+  const by={}; P.forEach(p=>(by[p.sec]=by[p.sec]||[]).push(p));
+  let propsPosted=false; try{ const n=Date.now(); propsPosted=propBoard().some(r=>{ const t=Date.parse(r.start||''); return t>n&&t<n+8*864e5; }); }catch(e){}
+  const when=t=>t?new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
+  const chips=PLAY_SECS.map(([k,n])=>`<a href="#plays-${k}" class="pill" style="text-decoration:none;color:var(--ink);background:var(--stock-2);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);margin:0 6px 6px 0;display:inline-block">${esc(n)} · ${(by[k]||[]).length}</a>`).join('');
+  let h=`<div class="pblock" style="margin-bottom:12px"><div class="pbh">How to bet these</div><div class="pbody">
+    <div class="note" style="margin:0;line-height:1.5">
+      <b>1.</b> Each one is a <b>single bet</b> — no parlays or round robins.<br>
+      <b>2.</b> Stake is shown on each: 1 unit = ${money(U())}.<br>
+      <b>3.</b> Only bet at the number and price shown <b>or better</b>. Check every book you have; if none has it, skip.<br>
+      <b>4.</b> Props and TDs: bet after inactives (about 90 minutes before kickoff) and tap Refresh all data first.<br>
+      <b>5.</b> Plays marked <b style="color:var(--hl-long)">⚠ same game</b> win or lose together — split one unit across them instead of a unit each.<br>
+      <b>6.</b> After you place it, tap <b>Log</b> (fix the price first if yours is different) so Bank grades it automatically.
+    </div></div></div>
+    <div style="margin:0 0 10px">${chips}</div>`;
+  PLAY_SECS.forEach(([k,name,blurb])=>{
+    const rows=(by[k]||[]).sort((a,b)=>(a.t||0)-(b.t||0));
+    h+=`<div class="pblock" id="plays-${k}" style="margin-bottom:12px"><div class="pbh">${esc(name)} · ${rows.length}</div><div class="pbody">
+      <div class="note" style="margin:0 0 6px">${esc(blurb)}</div>`;
+    const noProps=(k==='td'||k==='prop')&&!propsPosted;
+    if(!rows.length) h+=`<div class="note" style="margin:0">${noProps?'Player props aren’t posted for this week’s games yet — books usually have them by Thursday, and Sunday morning’s update fills in the rest.':'None right now.'}</div>`;
+    rows.forEach(p=>{
+      const stake=p.units*U();
+      h+=`<div class="row" style="display:block;padding:9px 0;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)">
+        <div style="display:flex;gap:8px;align-items:baseline;justify-content:space-between">
+          <div style="font-family:var(--fb);font-weight:700;font-size:16px;line-height:1.2">${esc(p.bet)}</div>
+          <div style="font-weight:700;white-space:nowrap">${p.odds!=null&&p.odds!==''?esc(_amTxt(p.odds)):''}<span style="font-weight:400;font-size:11px"> ${esc(p.book||'')}</span></div>
+        </div>
+        <div class="what">${esc(p.match)} · ${esc(when(p.t))} · ${esc(p.why)}</div>
+        <div class="note" style="margin:4px 0 0;color:var(--ink)"><b>How:</b> ${esc(p.how)} <b>Stake: ${p.units} unit${p.units===1?'':'s'} (${money(stake)})</b></div>
+        ${p.stack?`<div class="note" style="margin:3px 0 0;color:var(--hl-long);font-weight:700">⚠ same game: ${p.stack} plays here lean the same way — split ${money(U())} across them</div>`:''}
+        <div style="display:grid;grid-template-columns:88px 1fr auto;gap:6px;margin-top:6px;align-items:center">
+          ${p.logged?`<div style="grid-column:1/3;font-weight:700;color:var(--win)">✓ Logged in Bank</div>`
+            :`<input data-playodds="${esc(p.key)}" value="${p.odds!=null&&p.odds!==''?esc(_amTxt(p.odds)):''}" placeholder="price" inputmode="text" style="text-align:right">
+              <button class="btn" data-playlog="${esc(p.key)}" style="padding:7px 10px">Log ${p.units} unit${p.units===1?'':'s'}</button>`}
+          <button class="btn ghost" data-jumpgame="${esc(p.gid)}" data-jlg="${p.lg}" style="width:auto;padding:7px 10px;font-size:12px">Game ›</button>
+        </div>
+      </div>`;
+    });
+    h+=`</div></div>`;
+  });
+  host.innerHTML=h;
+  host._plays=P;
+  const n=P.filter(p=>!p.logged).length, tab=document.getElementById('tabPlays');
+  if(tab)tab.innerHTML=n?`Plays<span style="font-size:10px;font-weight:700;margin-left:3px;padding:0 5px;border-radius:9px;background:var(--hl-long);color:#0B1418;vertical-align:1px">${n}</span>`:'Plays';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-playlog]'); if(!b)return;
+  const host=document.getElementById('playsBoard'), P=(host&&host._plays)||[];
+  const p=P.find(x=>x.key===b.dataset.playlog); if(!p)return;
+  const inp=host.querySelector(`[data-playodds="${CSS.escape(p.key)}"]`);
+  const odds=parseInt(String(inp&&inp.value||'').replace(/[^\d+-]/g,''),10);
+  if(!odds){ toast('Enter the price you got'); if(inp)inp.focus(); return; }
+  if(!confirmIfClosed(S.week))return;
+  const rec={desc:p.desc,odds,stake:p.units*U(),kind:p.kind,market:p.mk,game:p.gid,wk:S.week,match:p.match,play:p.key};
+  if(p.kind==='prop'){ rec.pickWho=p.who; rec.pid=p.pid; rec.market='other'; }
+  addBet(rec);
+  renderBank(); renderLedger(); renderPlays();
+  toast(`${p.units} unit${p.units===1?'':'s'} logged`);
+});
 function renderToday(){
   const host=document.getElementById('todayBoard'); if(!host)return;
   const day=_todayET(), mode=S.todayMode==='prob'?'prob':'value';
@@ -7705,17 +7889,18 @@ document.getElementById('backupRestore').addEventListener('click',()=>{
 
 let lastMainTab='Cards';
 function showTab(name){
-  const map={Cards:'paneCards',Today:'paneToday',Sides:'paneSides',Roster:'paneRoster',Power:'panePower',Bank:'paneBank',Ledger:'paneLedger',Settings:'paneSettings'};
+  const map={Cards:'paneCards',Plays:'panePlays',Today:'paneToday',Sides:'paneSides',Roster:'paneRoster',Power:'panePower',Bank:'paneBank',Ledger:'paneLedger',Settings:'paneSettings'};
   if(name!=='Settings') lastMainTab=name;
   if(name==='Settings'){ try{ renderSched(); loadJobRuns(); }catch(e){} }
   if(name==='Today'){ try{ renderToday(); }catch(e){ console.error(e); } }
+  if(name==='Plays'){ try{ renderPlays(); }catch(e){ console.error(e); } }
   Object.entries(map).forEach(([k,v])=>{
     document.getElementById(v).hidden=(k!==name);
     const t=document.getElementById('tab'+k); if(t)t.setAttribute('aria-selected',String(k===name));
   });
   window.scrollTo(0,0);
 }
-['Cards','Today','Sides','Roster','Bank','Ledger','Power'].forEach(k=>document.getElementById('tab'+k).addEventListener('click',()=>showTab(k)));
+['Cards','Plays','Today','Sides','Roster','Bank','Ledger','Power'].forEach(k=>document.getElementById('tab'+k).addEventListener('click',()=>showTab(k)));
 // the gear toggles Settings; Done goes back to wherever you were
 document.getElementById('tabSettings').addEventListener('click',()=>{
   if(document.getElementById('paneSettings').hidden) showTab('Settings'); else showTab(lastMainTab);
