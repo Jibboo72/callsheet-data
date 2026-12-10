@@ -825,6 +825,7 @@ async function load(){
   try{ if(S.look)setLook(S.look); else S.look=lookNow(); }catch(e){}
   renderAll();
   setTimeout(()=>{ try{ loadPolls(); }catch(e){} },1500);
+  setTimeout(()=>{ checkLostData(); },1200);
   try{ takePropSnaps(); if(gradePropLog())save(); }catch(e){}
   syncSampleBtn();
   const bi=document.getElementById('buildInfo');
@@ -3774,7 +3775,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-12-08 18:45 UTC';
+const BUILD_STAMP='2026-12-10 15:45 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
@@ -7842,6 +7843,38 @@ function syncPanelInit(){
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&syncTok())pushSync().catch(()=>{}); });
 
+/* Lost-data check (2026-12-10). If this device opens with (almost) no bets
+   but the synced copy on GitHub has plenty, the phone has lost its saved
+   data (icon re-added, Safari data cleared, iOS storage cleanup) and the
+   app has fallen back to a blank sheet on week 1. Offer the synced copy
+   back with one tap. The repo is public, so this needs no token. */
+async function checkLostData(){
+  try{
+    const mine=((S.bank&&S.bank.bets)||[]).length;
+    if(mine>=5)return;
+    const res=await fetch('https://raw.githubusercontent.com/Jibboo72/callsheet-data/main/data/sync.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok)return;
+    const data=await res.json();
+    const theirs=((data.bank||{}).bets||[]).length;
+    if(theirs<20||theirs<=mine*2)return;
+    const at=(data._sync&&data._sync.at)?new Date(data._sync.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    let el=document.getElementById('lostBanner');
+    if(!el){ el=document.createElement('div'); el.id='lostBanner'; document.body.prepend(el); }
+    el.style.cssText='position:sticky;top:0;z-index:96;background:var(--hl-long);color:#0B1418;padding:12px 14px;font-weight:600;font-size:14px;line-height:1.35';
+    el.innerHTML=`This phone lost its saved Call Sheet data, so it's showing a blank sheet on week 1. Your synced copy${at?' from '+esc(at):''} has ${theirs} bets.
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="lostRestore" style="background:#0B1418;color:#fff;flex:1">Restore my bets</button><button class="btn ghost" id="lostDismiss" style="width:auto;color:#0B1418;border-color:#0B1418">Not now</button></div>`;
+    document.getElementById('lostDismiss').onclick=()=>el.remove();
+    document.getElementById('lostRestore').onclick=()=>{
+      applyBackup(JSON.stringify(Object.assign({},data,{_backup:{at:(data._sync||{}).at||''}})));
+      if(((S.bank&&S.bank.bets)||[]).length>=theirs){
+        try{ localStorage.removeItem(SYNC_HASH_KEY); }catch(e){}
+        S.week=weekForDate(new Date().toLocaleDateString('en-CA'))||S.week; save(); renderAll();
+        el.innerHTML=`Restored ${theirs} bets. ${syncTok()?'':'Sync to GitHub was also turned off on this phone — paste your GitHub token again in Settings → Sync so new bets keep saving.'} <button class="btn ghost" id="lostOk" style="width:auto;margin-left:6px;color:#0B1418;border-color:#0B1418">OK</button>`;
+        document.getElementById('lostOk').onclick=()=>el.remove();
+      }
+    };
+  }catch(e){ console.warn('lost-data check',e); }
+}
 function applyBackup(txt){
   let data;
   try{ data=JSON.parse(txt); }catch(e){ backupMsg('That file is not valid backup text.',true); return; }
