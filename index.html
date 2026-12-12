@@ -3775,7 +3775,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-12-10 15:45 UTC';
+const BUILD_STAMP='2026-12-12 23:35 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
@@ -5431,6 +5431,11 @@ function playsList(){
         why:`model ${(+r.model).toFixed(1)}${r.why?' · '+r.why:''}`});
     });
   }catch(e){}
+  // this week = today's calendar week (Tue-Mon, weekBounds); later games are
+  // kept but shown separately so next week's plays don't mix in
+  const etDay=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  const cw=weekForDate(etDay(now)), [,wkEnd]=weekBounds(cw);
+  out.forEach(p=>{ p.day=p.t?etDay(p.t):''; p.later=!!(wkEnd&&p.day&&p.day>wkEnd); });
   // same-game, same-direction groups
   const grp={};
   out.forEach(p=>{ if(!p.dir)return; const k=p.lg+'|'+p.gid+'|'+p.dir; (grp[k]=grp[k]||[]).push(p); });
@@ -5450,6 +5455,7 @@ const PLAY_SECS=[
 function renderPlays(){
   const host=document.getElementById('playsBoard'); if(!host)return;
   let P=[]; try{ P=playsList(); }catch(e){ console.error(e); }
+  const later=P.filter(p=>p.later); P=P.filter(p=>!p.later);
   const by={}; P.forEach(p=>(by[p.sec]=by[p.sec]||[]).push(p));
   let propsPosted=false; try{ const n=Date.now(); propsPosted=propBoard().some(r=>{ const t=Date.parse(r.start||''); return t>n&&t<n+8*864e5; }); }catch(e){}
   const when=t=>t?new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
@@ -5490,7 +5496,15 @@ function renderPlays(){
     });
     h+=`</div></div>`;
   });
+  if(later.length){
+    later.sort((a,b)=>(a.t||0)-(b.t||0));
+    h+=`<details class="pblock" style="margin-bottom:12px"${S.playsLaterOpen?' open':''} id="playsLater"><summary class="pbh" style="cursor:pointer">Later — next week and bowl games · ${later.length}</summary><div class="pbody">
+      <div class="note" style="margin:0 0 6px">Early looks only. Lines, injuries and weather will move before these games; they join the main list when their week starts.</div>
+      ${later.map(p=>`<div class="what" style="padding:5px 0;border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent)"><b style="color:var(--ink)">${esc(p.bet)}</b>${p.odds!=null&&p.odds!==''?' '+esc(_amTxt(p.odds)):''} · ${esc(p.match)} · ${esc(when(p.t))}</div>`).join('')}
+    </div></details>`;
+  }
   host.innerHTML=h;
+  const ld=document.getElementById('playsLater'); if(ld)ld.addEventListener('toggle',()=>{ S.playsLaterOpen=ld.open; save(); });
   host._plays=P;
   const n=P.filter(p=>!p.logged).length, tab=document.getElementById('tabPlays');
   if(tab)tab.innerHTML=n?`Plays<span style="font-size:10px;font-weight:700;margin-left:3px;padding:0 5px;border-radius:9px;background:var(--hl-long);color:#0B1418;vertical-align:1px">${n}</span>`:'Plays';
