@@ -827,6 +827,7 @@ async function load(){
   setTimeout(()=>{ try{ loadPolls(); }catch(e){} },1500);
   setTimeout(()=>{ checkLostData(); },1200);
   try{ takePropSnaps(); if(gradePropLog())save(); }catch(e){}
+  try{ if(snapToday())save(); }catch(e){}
   syncSampleBtn();
   const bi=document.getElementById('buildInfo');
   if(bi)bi.textContent=`build ${BUILD_STAMP} · week 1 starts ${WEEK1_START}`;
@@ -864,7 +865,7 @@ async function load(){
   } });
   setTimeout(pullMergeSync,1500);
   setInterval(autoGradeBets,5*60*1000);
-  setInterval(()=>{ try{ takePropSnaps(); if(gradePropLog())save(); }catch(e){} },5*60*1000);
+  setInterval(()=>{ try{ takePropSnaps(); if(gradePropLog())save(); }catch(e){} try{ if(snapToday())save(); }catch(e){} },5*60*1000);
 }
 let t; function save(){
   clearTimeout(t);
@@ -3775,7 +3776,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-12-12 23:35 UTC';
+const BUILD_STAMP='2026-12-13 18:40 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
@@ -5245,7 +5246,7 @@ function todayCandidates(){
       const t=Date.parse(r.start||''); if(isNaN(t)||t<=now||_etDay(t)!==day)return;
       const lab=PMK[r.mk].label, sideTxt=r.mk==='td'&&r.side==='over'&&Math.abs(r.line-0.5)<0.01?'':` ${r.side} ${r.line}`;
       const c=_cand({kind:'prop',who:r.E.name,team:r.E.team,mk:r.mk,line:r.line,side:r.side,odds:r.price,book:r.book,p:r.pb,fair:r.pf,
-        title:`${r.E.name} ${r.mk==='td'?'anytime TD':lab.toLowerCase()}${sideTxt}`,start:t,match:`${r.ga} @ ${r.gh}`,
+        title:`${r.E.name} ${r.mk==='td'?'anytime TD':lab.toLowerCase()}${sideTxt}`,start:t,match:`${r.ga} @ ${r.gh}`,home:r.gh,away:r.ga,
         sg:(gameOf[r.gh]||{}).sg,key:`p|${mkey(r.E.name)}|${r.mk}|${r.side}|${r.line}`});
       if(c&&r.script==='dog')c.note=scriptTxt(r.mk,'dog');
       if(c)out.push(c);
@@ -5264,7 +5265,7 @@ function todayCandidates(){
           const mq=marketProb(pid,mk,x.line,side,x.odds); if(!mq)return;
           const G=gameOf[pl.team].g, t=Date.parse(G.start);
           const c=_cand({kind:'prop',who:pl.name,team:pl.team,mk,line:x.line,side,odds:x.odds,book:x.book,p:mq.prob,fair:mq.q,
-            title:`${pl.name} ${mk==='rec'?'receptions':'longest reception'} ${side} ${x.line}`,start:t,match:`${G.away} @ ${G.home}`,
+            title:`${pl.name} ${mk==='rec'?'receptions':'longest reception'} ${side} ${x.line}`,start:t,match:`${G.away} @ ${G.home}`,home:G.home,away:G.away,
             sg:gameOf[pl.team].sg,key:`p|${mkey(pl.name)}|${mk}|${side}|${x.line}`});
           if(c)out.push(c);
         });
@@ -5274,32 +5275,32 @@ function todayCandidates(){
   // ---- NFL game lines
   nflGames.forEach(g=>{
     const L=g.lines||{}, sg=sched(g), t=Date.parse(g.start), match=`${g.away} @ ${g.home}`, gid=sg?sg.id:null;
-    const add=o=>{ const c=_cand(Object.assign({kind:'game',lg:'nfl',start:t,match,sg,gid},o)); if(c)out.push(c); };
+    const add=o=>{ const c=_cand(Object.assign({kind:'game',lg:'nfl',start:t,match,sg,gid,home:g.home,away:g.away},o)); if(c)out.push(c); };
     if(L.spread&&L.spread.home!=null){
       const ph=_vigFree(L.spread.home_odds,L.spread.away_odds);
       if(ph!=null){ const hl=+L.spread.home, fm=n=>n>0?'+'+n:(n===0?'pk':String(n));
-        add({type:'Spread',title:`${g.home} ${fm(hl)}`,odds:L.spread.home_odds,book:L.spread.book,p:ph,fair:ph,key:`g|${g.id}|spread|h`});
-        add({type:'Spread',title:`${g.away} ${fm(-hl)}`,odds:L.spread.away_odds,book:L.spread.book,p:1-ph,fair:1-ph,key:`g|${g.id}|spread|a`}); }
+        add({type:'Spread',title:`${g.home} ${fm(hl)}`,odds:L.spread.home_odds,book:L.spread.book,p:ph,fair:ph,gl:{t:'spread',sd:'h',ln:hl},key:`g|${g.id}|spread|h`});
+        add({type:'Spread',title:`${g.away} ${fm(-hl)}`,odds:L.spread.away_odds,book:L.spread.book,p:1-ph,fair:1-ph,gl:{t:'spread',sd:'a',ln:-hl},key:`g|${g.id}|spread|a`}); }
     }
     if(L.ml&&L.ml.home!=null){
       const ph=_vigFree(L.ml.home,L.ml.away);
-      if(ph!=null){ add({type:'Moneyline',title:`${g.home} ML`,odds:L.ml.home,book:L.ml.book||'',p:ph,fair:ph,key:`g|${g.id}|ml|h`});
-        add({type:'Moneyline',title:`${g.away} ML`,odds:L.ml.away,book:L.ml.book||'',p:1-ph,fair:1-ph,key:`g|${g.id}|ml|a`}); }
+      if(ph!=null){ add({type:'Moneyline',title:`${g.home} ML`,odds:L.ml.home,book:L.ml.book||'',p:ph,fair:ph,gl:{t:'ml',sd:'h'},key:`g|${g.id}|ml|h`});
+        add({type:'Moneyline',title:`${g.away} ML`,odds:L.ml.away,book:L.ml.book||'',p:1-ph,fair:1-ph,gl:{t:'ml',sd:'a'},key:`g|${g.id}|ml|a`}); }
     }
     if(L.total&&L.total.line!=null){
       const po=_vigFree(L.total.over,L.total.under);
       if(po!=null){
         let p=po; if(sg&&sg.ptot!=null){ p=_phi(_phiInv(po)+TD_K.nflTot*(sg.ptot-L.total.line)/TD_K.sdTot); }
-        add({type:'Total',title:`${match} over ${L.total.line}`,odds:L.total.over,book:L.total.book,p,fair:po,key:`g|${g.id}|tot|o`});
-        add({type:'Total',title:`${match} under ${L.total.line}`,odds:L.total.under,book:L.total.book,p:1-p,fair:1-po,key:`g|${g.id}|tot|u`});
+        add({type:'Total',title:`${match} over ${L.total.line}`,odds:L.total.over,book:L.total.book,p,fair:po,gl:{t:'tot',ou:'o',ln:+L.total.line},key:`g|${g.id}|tot|o`});
+        add({type:'Total',title:`${match} under ${L.total.line}`,odds:L.total.under,book:L.total.book,p:1-p,fair:1-po,gl:{t:'tot',ou:'u',ln:+L.total.line},key:`g|${g.id}|tot|u`});
       }
     }
     ['home','away'].forEach(sd=>{
       const tt=L.team_total&&L.team_total[sd]; if(!tt||tt.line==null)return;
       const po=_vigFree(tt.over,tt.under); if(po==null)return;
       const team=sd==='home'?g.home:g.away;
-      add({type:'Team total',title:`${team} team total over ${tt.line}`,odds:tt.over,book:tt.book,p:po,fair:po,key:`g|${g.id}|tt${sd}|o`});
-      add({type:'Team total',title:`${team} team total under ${tt.line}`,odds:tt.under,book:tt.book,p:1-po,fair:1-po,key:`g|${g.id}|tt${sd}|u`});
+      add({type:'Team total',title:`${team} team total over ${tt.line}`,odds:tt.over,book:tt.book,p:po,fair:po,gl:{t:'tt',sd:sd[0],ou:'o',ln:+tt.line},key:`g|${g.id}|tt${sd}|o`});
+      add({type:'Team total',title:`${team} team total under ${tt.line}`,odds:tt.under,book:tt.book,p:1-po,fair:1-po,gl:{t:'tt',sd:sd[0],ou:'u',ln:+tt.line},key:`g|${g.id}|tt${sd}|u`});
     });
   });
   // ---- College (lines from the ratings file; real prices when the odds
@@ -5307,24 +5308,24 @@ function todayCandidates(){
   ((S.cfbr&&S.cfbr.games)||[]).forEach(g=>{
     if(g.hs!=null||g.fcs)return;
     const t=kickTs(Object.assign({fromRatings:true},g),'cfb'); if(!isFinite(t)||t<=now||_etDay(t)!==day)return;
-    const match=`${g.away} @ ${g.home}`, base={kind:'game',lg:'cfb',start:t,match,gid:g.id,odds:-110,book:'',assumed:true};
+    const match=`${g.away} @ ${g.home}`, base={kind:'game',lg:'cfb',start:t,match,gid:g.id,home:g.home,away:g.away,odds:-110,book:'',assumed:true};
     const add=o=>{ const c=_cand(Object.assign({},base,o)); if(c)out.push(c); };
     const X=g.px||{}, pr=(a,b)=>{ const q=(a!=null&&b!=null)?_vigFree(a,b):null; return q==null?0.5:q; };
     const at=o=>o!=null?{odds:o,assumed:false,book:'DK'}:{};
     if(g.line!=null){
       const hl=+g.line, fm=n=>n>0?'+'+n:(n===0?'pk':String(n)), q=pr(X.sh,X.sa);
-      add(Object.assign({type:'Spread',title:`${g.home} ${fm(hl)}`,p:q,fair:q,key:`c|${g.id}|spread|h`},at(X.sh)));
-      add(Object.assign({type:'Spread',title:`${g.away} ${fm(-hl)}`,p:1-q,fair:1-q,key:`c|${g.id}|spread|a`},at(X.sa)));
+      add(Object.assign({type:'Spread',title:`${g.home} ${fm(hl)}`,p:q,fair:q,gl:{t:'spread',sd:'h',ln:hl},key:`c|${g.id}|spread|h`},at(X.sh)));
+      add(Object.assign({type:'Spread',title:`${g.away} ${fm(-hl)}`,p:1-q,fair:1-q,gl:{t:'spread',sd:'a',ln:-hl},key:`c|${g.id}|spread|a`},at(X.sa)));
     }
     if(g.line_total!=null){
       const q=pr(X.o,X.u);
-      add(Object.assign({type:'Total',title:`${match} over ${g.line_total}`,p:q,fair:q,key:`c|${g.id}|tot|o`},at(X.o)));
-      add(Object.assign({type:'Total',title:`${match} under ${g.line_total}`,p:1-q,fair:1-q,key:`c|${g.id}|tot|u`},at(X.u)));
+      add(Object.assign({type:'Total',title:`${match} over ${g.line_total}`,p:q,fair:q,gl:{t:'tot',ou:'o',ln:+g.line_total},key:`c|${g.id}|tot|o`},at(X.o)));
+      add(Object.assign({type:'Total',title:`${match} under ${g.line_total}`,p:1-q,fair:1-q,gl:{t:'tot',ou:'u',ln:+g.line_total},key:`c|${g.id}|tot|u`},at(X.u)));
     }
     try{ cfbTTPicks(g,null).forEach(f=>{
       const p=Math.abs(f.gap)>=7?0.555:0.54;
       const o=f.bet==='Over'?(f.sd==='h'?X.tho:X.tao):(f.sd==='h'?X.thu:X.tau);
-      add(Object.assign({type:'Team total',title:`${f.team} team total ${f.bet.toLowerCase()} ${f.book.toFixed(1)}`,p,fair:0.5,fade:true,
+      add(Object.assign({type:'Team total',title:`${f.team} team total ${f.bet.toLowerCase()} ${f.book.toFixed(1)}`,p,fair:0.5,fade:true,gl:{t:'tt',sd:f.sd,ou:f.bet[0]==='O'?'o':'u',ln:+f.book},
         note:`TT fade: model ${f.model.toFixed(1)} is ${Math.abs(f.gap).toFixed(1)} off${f.imp?' (book TT implied)':''}`,key:`c|${g.id}|tt${f.sd}|${f.bet[0]}`},at(o)));
     }); }catch(e){}
   });
@@ -5523,12 +5524,8 @@ document.addEventListener('click',e=>{
   renderBank(); renderLedger(); renderPlays();
   toast(`${p.units} unit${p.units===1?'':'s'} logged`);
 });
-function renderToday(){
-  const host=document.getElementById('todayBoard'); if(!host)return;
-  const day=_todayET(), mode=S.todayMode==='prob'?'prob':'value';
-  S.todayCut=S.todayCut&&S.todayCut.day===day?S.todayCut:{day,keys:[]};
-  const cut=new Set(S.todayCut.keys);
-  const all=todayCandidates();
+/* the top 10 for one mode -- shared by the board and the saved morning list */
+function todayTop(all,mode,cut){
   // Value = EV %, Probability = chance, both inside -250..+500: shorter is
   // alt-line filler (receptions over 0.5 at -900), longer is long-shot
   // territory where small chance errors become big fake edges
@@ -5543,6 +5540,16 @@ function renderToday(){
   const pool=live.filter(c=>c.kind!=='prop'||bestOf[mkey(c.who)]===c).sort((a,b)=>score(b)-score(a));
   const seen=new Set(), top=[];
   for(const c of pool){ const gk=c.kind==='game'?c.key.replace(/\|[^|]+$/,''):null; if(gk&&seen.has(gk))continue; if(gk)seen.add(gk); top.push(c); if(top.length>=10)break; }
+  return top;
+}
+function renderToday(){
+  const host=document.getElementById('todayBoard'); if(!host)return;
+  const day=_todayET(), mode=S.todayMode==='prob'?'prob':'value';
+  S.todayCut=S.todayCut&&S.todayCut.day===day?S.todayCut:{day,keys:[]};
+  const cut=new Set(S.todayCut.keys);
+  const all=todayCandidates();
+  try{ if(snapToday(all))save(); }catch(e){}
+  const top=todayTop(all,mode,cut);
   const cutRows=all.filter(c=>cut.has(c.key));
   // same-game exposure across the list and the open bets in the Bank
   const gkOf=c=>String((c.kind==='prop'?(c.sg&&c.sg.id):c.gid)||c.match||'');
@@ -5579,7 +5586,9 @@ function renderToday(){
     ${oneBanner}${top.length?top.map((c,i)=>row(c,i,false)).join(''):`<div class="note" style="margin:0">${all.length?'Nothing qualifies right now.':'No games left today with prices loaded — refresh data on game day.'}</div>`}
   </div></div>
   ${cutRows.length?`<div class="pblock" style="margin-bottom:14px"><div class="pbh">Cut · ${cutRows.length}</div><div class="pbody">${cutRows.map(c=>row(c,0,true)).join('')}</div></div>`:''}
-  <div class="note">Spreads, totals and team totals count, but the side model added nothing to the closing line in testing (NFL and college), so they use the book’s own price and only rank when that price is better than the market. College team-total fades use their 2021–25 record. College lines are shown at −110. Props use the same book-anchored chances as the Props board.</div>`;
+  <div class="note">Spreads, totals and team totals count, but the side model added nothing to the closing line in testing (NFL and college), so they use the book’s own price and only rank when that price is better than the market. College team-total fades use their 2021–25 record. College lines are shown at −110. Props use the same book-anchored chances as the Props board.</div>
+  <div id="todayRes" style="margin-top:14px"></div>`;
+  fillTodayRes();
 }
 document.addEventListener('click',e=>{
   const m=e.target.closest('[data-tmode]');
@@ -5594,6 +5603,189 @@ document.addEventListener('click',e=>{
     save(); renderToday();
   }
 });
+
+/* ---------------- Today's picks: saved before kickoff, graded live (2026-12-13) ----------------
+   "Today's best" only lists games that haven't kicked off, so the morning
+   list used to vanish as the games started. Every time the board is worked
+   out (app open, the Today tab, every 5 minutes) both top-10 lists are saved
+   in S.todayLog[day] (Eastern date), re-ranked until that game kicks off and
+   frozen from then on. A pick that falls off both lists before kickoff is
+   kept but flagged `drop` and left out of the record.
+   The Results block under the board grades them from ESPN: live while the
+   game is on (an anytime TD is a win the moment he scores; an over that's
+   already cleared, or an under that's already lost, is settled), final when
+   it ends; finals are stored on the entry. It also shows the Props tracker's
+   anytime-TD picks for the day (S.propLog, top 5 EV and top 3 most likely
+   props per game), graded the same way until the weekly rebuild's own
+   results take over. A player missing from a final box score is a void.
+   Nothing is saved for a game unless the app was open on some device before
+   kickoff (S is synced, so one device is enough). Kept 60 days. */
+function snapToday(all){
+  if(!S.odds&&!S.cfbr)return false;
+  const day=_todayET(), now=Date.now();
+  all=all||todayCandidates();
+  const cut=new Set(S.todayCut&&S.todayCut.day===day?S.todayCut.keys:[]);
+  S.todayLog=S.todayLog||{};
+  const L=S.todayLog[day]||{}, before=JSON.stringify(L);
+  Object.values(L).forEach(e=>{ if(e.start>now)e.rk={}; });
+  ['value','prob'].forEach(mode=>todayTop(all,mode,cut).forEach((c,i)=>{
+    let e=L[c.key]; if(e&&e.start<=now)return;                       // frozen at kickoff
+    if(!e)e=L[c.key]={key:c.key,first:now,rk:{}};
+    Object.assign(e,{kind:c.kind,lg:c.lg||'nfl',mk:c.mk||null,who:c.who||null,team:c.team||null,side:c.side||null,line:c.line!=null?+c.line:null,
+      title:c.title,match:c.match,home:c.home||null,away:c.away||null,gl:c.gl||null,start:c.start,odds:+c.odds,book:c.book||'',assumed:!!c.assumed,
+      p:+(+c.p).toFixed(3),fair:+(+c.fair||0).toFixed(3),ev:+(+c.ev).toFixed(3)});
+    e.rk=e.rk||{}; e.rk[mode]=i+1;
+  }));
+  Object.values(L).forEach(e=>{ if(e.start>now)e.drop=!(e.rk&&(e.rk.value||e.rk.prob)); });
+  if(Object.keys(L).length)S.todayLog[day]=L; else delete S.todayLog[day];
+  const old=new Date(now-60*864e5).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  Object.keys(S.todayLog).forEach(d=>{ if(d<old)delete S.todayLog[d]; });
+  return JSON.stringify(S.todayLog[day]||{})!==before;
+}
+const TR_SB={}, TR_SUM={};
+let TR_DAY=null, TR_TOK=0;
+async function trBoard(lg,day){
+  const k=lg+day, c=TR_SB[k];
+  if(c&&(c.done||Date.now()-c.at<90e3))return c.ev;
+  const base='https://site.api.espn.com/apis/site/v2/sports/football/'+(lg==='nfl'?'nfl':'college-football')+'/scoreboard', d=day.replace(/-/g,'');
+  const j=await fetch(lg==='cfb'?`${base}?dates=${d}&groups=80&limit=300`:`${base}?dates=${d}&limit=100`).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!j)return c?c.ev:[];
+  const ev=j.events||[];
+  TR_SB[k]={at:Date.now(),ev,done:ev.length>0&&ev.every(e=>{ const t=e.status&&e.status.type; return t&&(t.completed||t.state==='post'); })};
+  return ev;
+}
+async function trSum(id,post){
+  if(PG_SUM[id])return PG_SUM[id];
+  const c=TR_SUM[id]; if(c&&(c.post||Date.now()-c.at<90e3))return c.s;
+  try{ const s=await pgJSON(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${id}`); TR_SUM[id]={at:Date.now(),s,post}; if(post)PG_SUM[id]=s; return s; }
+  catch(e){ return c?c.s:null; }
+}
+function trFind(evs,lg,home,away){
+  if(!home||!away)return null;
+  const H=lg==='nfl'?home:finNorm(home), A=lg==='nfl'?away:finNorm(away);
+  return evs.find(e=>{ const k=finKeys(lg,e); return k&&k.h.includes(H)&&k.a.includes(A); })||null;
+}
+function trPlayer(s,who){
+  const names=[];
+  ((s.boxscore&&s.boxscore.players)||[]).forEach(tg=>(tg.statistics||[]).forEach(cat=>(cat.athletes||[]).forEach(a=>{ const n=a.athlete&&a.athlete.displayName; if(n&&!names.includes(n))names.push(n); })));
+  const f=names.find(n=>pnorm(n)===pnorm(who)); if(f)return f;
+  const i=names.filter(n=>pinit(n)&&pinit(n)===pinit(who)); return i.length===1?i[0]:null;
+}
+/* one pick against its ESPN game -> {st:'pre'|'in'|'post'|'na', res, val, score, detail} */
+function trGrade(e,ev,s){
+  if(!ev)return {st:'na'};
+  const t=(ev.status&&ev.status.type)||{}, st=(t.completed||t.state==='post')?'post':(t.state==='in'?'in':'pre');
+  const detail=t.shortDetail||'', fin=st==='post';
+  if(st==='pre')return {st};
+  if(e.kind==='game'){
+    const k=finKeys(e.lg,ev), g=e.gl; if(!k||!g||isNaN(k.hs)||isNaN(k.as))return {st,detail};
+    const hs=k.hs, as=k.as, score=`${e.away} ${as}, ${e.home} ${hs}`;
+    let d=null, locked=null;
+    if(g.t==='spread')d=(g.sd==='h'?hs-as:as-hs)+g.ln;
+    else if(g.t==='ml')d=g.sd==='h'?hs-as:as-hs;
+    else if(g.t==='tot'){ const pts=hs+as; d=g.ou==='o'?pts-g.ln:g.ln-pts; if(pts>g.ln)locked=g.ou==='o'?'W':'L'; }
+    else if(g.t==='tt'){ const sc=g.sd==='h'?hs:as; d=g.ou==='o'?sc-g.ln:g.ln-sc; if(sc>g.ln)locked=g.ou==='o'?'W':'L'; }
+    if(d==null||isNaN(d))return {st,detail,score};
+    return fin?{st,score,detail,res:d>0?'W':(d<0?'L':'P')}:{st,score,detail,res:locked};
+  }
+  const pairs=PROP_STAT[e.mk]; if(!s||!pairs)return {st,detail};
+  const nm=trPlayer(s,e.who), v=nm?(boxVal(s,nm,pairs)||0):null, ln=+e.line, over=e.side!=='under';
+  if(v!=null&&v>ln)return {st,detail,val:v,res:over?'W':'L'};
+  if(!fin)return {st,detail,val:v==null?0:v};
+  if(v==null)return {st,detail,res:'V'};
+  return {st,detail,val:v,res:v===ln?'P':(over?'L':'W')};
+}
+async function fillTodayRes(){
+  if(!document.getElementById('todayRes'))return;
+  const today=_todayET(), now=Date.now();
+  const isTd=e=>e.mk==='td'&&isFinite(e.start)&&e.start>0;
+  const ds=new Set(Object.keys(S.todayLog||{}));
+  Object.values(S.propLog||{}).forEach(e=>{ if(isTd(e))ds.add(_etDay(e.start)); });
+  const days=[...ds].filter(d=>d<=today).sort().reverse().slice(0,21);
+  const host=()=>document.getElementById('todayRes');
+  if(!days.length){ host().innerHTML=`<div class="pblock"><div class="pbh">Results</div><div class="pbody"><div class="note" style="margin:0">Nothing saved yet. The list above is saved whenever the app works it out before kickoff, then graded here as the games play.</div></div></div>`; return; }
+  const day=TR_DAY&&days.includes(TR_DAY)?TR_DAY:days[0];
+  const best=Object.values((S.todayLog||{})[day]||{});
+  const tds=Object.values(S.propLog||{}).filter(e=>isTd(e)&&_etDay(e.start)===day).map(e=>{ const g=String(e.gid||'').split('_');
+    return {src:e,kind:'prop',lg:'nfl',mk:'td',who:e.name,team:e.team,side:e.side,line:e.line,away:g[2],home:g[3],match:`${g[2]} @ ${g[3]}`,
+      odds:e.odds,book:e.book,start:e.start,p:e.pb,ev:e.ev,tier:e.tier,list:e.list,res:e.res,v:e.v}; });
+  const G=new Map();
+  [...best,...tds].forEach(e=>{ if(e.res)G.set(e,{st:'post',res:e.res,val:e.v}); });
+  const tok=++TR_TOK;
+  const draw=()=>{ const h=host(); if(h&&tok===TR_TOK)h.innerHTML=trHtml(day,days,best,tds,G); };
+  draw();
+  const need=[...best,...tds].filter(e=>!e.res&&e.start<=now);
+  if(!need.length)return;
+  try{
+    const boards={};
+    for(const lg of new Set(need.map(e=>e.lg)))boards[lg]=await trBoard(lg,day);
+    const evOf=e=>trFind(boards[e.lg]||[],e.lg,e.home,e.away);
+    const want={};
+    need.forEach(e=>{ if(e.kind!=='prop')return; const ev=evOf(e), t=ev&&ev.status&&ev.status.type; if(t&&t.state!=='pre')want[ev.id]=!!(t.completed||t.state==='post'); });
+    const sums={};
+    await Promise.all(Object.entries(want).map(async([id,post])=>{ sums[id]=await trSum(id,post); }));
+    let ch=false;
+    need.forEach(e=>{ const ev=evOf(e), r=trGrade(e,ev,ev&&sums[ev.id]); G.set(e,r);
+      if(!e.src&&r.st==='post'&&r.res){ e.res=r.res; if(r.val!=null)e.v=r.val; ch=true; } });
+    if(ch)save();
+  }catch(err){ console.error(err); }
+  draw();
+}
+function trHtml(day,days,best,tds,G){
+  const mode=S.todayMode==='prob'?'prob':'value', now=Date.now(), today=_todayET();
+  const gOf=e=>G.get(e)||(e.start>now?{st:'pre'}:{st:'na'});
+  const pc=x=>x==null?'—':`${Math.round(x*100)}%`;
+  const sum=arr=>{ const o={w:0,l:0,p:0,u:0,live:0,left:0};
+    arr.forEach(e=>{ const g=gOf(e);
+      if(g.res==='W'){ o.w++; o.u+=(toDec(e.odds)||2)-1; } else if(g.res==='L'){ o.l++; o.u-=1; }
+      else if(g.res==='P'||g.res==='V')o.p++; else if(g.st==='in')o.live++; else o.left++; });
+    return o; };
+  const sumTxt=o=>`<b>${o.w}-${o.l}</b>${o.p?` <span style="color:var(--ink-soft)">(${o.p} push/void)</span>`:''} · <b style="color:${o.u>0.005?'var(--win)':(o.u<-0.005?'var(--loss)':'var(--ink-soft)')}">${o.u>=0?'+':''}${o.u.toFixed(1)}u</b>${o.live?` · ${o.live} live`:''}${o.left?` · ${o.left} to go`:''}`;
+  const chip=e=>{ const g=gOf(e);
+    if(g.res){ const c=g.res==='W'?'var(--win)':(g.res==='L'?'var(--loss)':'var(--ink-soft)');
+      return `<b style="flex:none;min-width:40px;text-align:center;padding:3px 6px;border-radius:4px;background:${c};color:#fff;font-size:12px">${g.res==='V'?'Void':(g.res==='P'?'Push':g.res)}</b>`; }
+    if(g.st==='in')return `<b style="flex:none;min-width:40px;text-align:center;padding:2px 6px;border-radius:4px;border:1.5px solid var(--acc-text);color:var(--acc-text);font-size:11px">LIVE</b>`;
+    return `<span style="flex:none;min-width:40px;text-align:center;font-size:11px;color:var(--ink-soft)">${e.start>now?esc(_etTime(e.start)):'—'}</span>`; };
+  const det=e=>{ const g=gOf(e), b=[];
+    if(e.kind==='prop'){
+      if(g.res==='V')b.push('not in the box score (inactive?)');
+      else if(g.val!=null&&g.st!=='pre')b.push(e.mk==='td'?`${g.val} TD${g.val===1?'':'s'}${g.st==='in'?' so far':''}`:(g.st==='in'?`${g.val} so far`:`had ${g.val}`));
+    } else if(g.score)b.push(g.score);
+    if(g.st==='in'&&g.detail)b.push(g.detail);
+    if(g.st==='na'&&!g.res)b.push('waiting on ESPN');
+    return b.map(esc).join(' · '); };
+  const row=(e,lead,title)=>{ const d=det(e);
+    return `<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 25%,transparent)">
+      ${lead!=null?`<div style="flex:none;width:20px;font-weight:800;color:var(--acc-text)">${lead}</div>`:''}
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px">${esc(title||e.title)}</div>
+      <div class="what">${esc(e.match||'')} · <b>${fmtAm(+e.odds)}</b>${e.book?' '+esc(bookName(e.book)):''}${e.assumed?' (assumed)':''} · chance ${pc(e.p)}${d?' · '+d:''}</div></div>${chip(e)}</div>`; };
+  const dayLab=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(d===today?' (today)':'');
+  const list=best.filter(e=>!e.drop&&e.rk&&e.rk[mode]).sort((a,b)=>a.rk[mode]-b.rk[mode]||a.start-b.start);
+  const dropped=best.filter(e=>e.drop);
+  let h=`<div class="pblock"><div class="pbh">Results · how the picks did</div><div class="pbody">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><select id="trDay" style="flex:1">${days.map(d=>`<option value="${d}"${d===day?' selected':''}>${esc(dayLab(d))}</option>`).join('')}</select>
+    <button class="btn ghost" id="trRefresh" style="width:auto;flex:none;padding:6px 10px;font-size:12px">↻ Update</button></div>
+    <div class="note" style="margin:0 0 10px">Saved before kickoff and frozen once each game starts, then graded from ESPN box scores, live while the game is on (an anytime TD counts the moment he scores). 1 unit at the saved price. Only saved if the app was open on one of your devices before kickoff.</div>
+    <div class="lab" style="margin:0 0 4px">Today’s best · ${mode==='value'?'Value':'Probability'} list</div>
+    ${list.length?`<div class="note" style="margin:0 0 4px">${sumTxt(sum(list))} <span style="color:var(--ink-soft)">· # = its place on the list just before kickoff; switch lists with the tabs above</span></div>${list.map(e=>row(e,e.rk[mode])).join('')}`
+      :`<div class="note" style="margin:0">${best.length?'Nothing on this list was saved for this day.':'This list wasn’t saved for this day (saving started Dec 13).'}</div>`}
+    ${dropped.length?`<details style="margin:6px 0 0"><summary style="cursor:pointer;font-size:12px">Fell off the list before kickoff · ${dropped.length} (not counted)</summary>${dropped.sort((a,b)=>a.start-b.start).map(e=>row(e,null)).join('')}</details>`:''}`;
+  const tdBlock=(lab,arr,open,sortKey)=>{
+    if(!arr.length)return '';
+    const s=arr.slice().sort((a,b)=>a.start-b.start||(b[sortKey]||0)-(a[sortKey]||0));
+    return `<details style="margin:10px 0 0"${open?' open':''}><summary style="cursor:pointer;font-weight:700;font-size:13px">${lab} · ${arr.length} · ${sumTxt(sum(arr))}</summary>
+      ${s.map(e=>row(e,null,`${e.who}${e.team?' ('+e.team+')':''} ${e.side==='under'?'no TD':'anytime TD'}${e.tier?' · tier '+e.tier:''}`)).join('')}</details>`;
+  };
+  if(tds.length){
+    h+=`<div class="lab" style="margin:14px 0 4px">Anytime TD picks</div>
+      <div class="note" style="margin:0">The Props tracker’s picks for this day: its top 5 by EV and top 3 most likely props per game, TD ones only.</div>
+      ${tdBlock('Best EV',tds.filter(e=>e.list==='ev'),true,'ev')}${tdBlock('Most likely',tds.filter(e=>e.list==='prob'),false,'p')}`;
+  }
+  return h+`</div></div>`;
+}
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='trDay'){ TR_DAY=e.target.value; fillTodayRes(); } });
+document.addEventListener('click',e=>{ if(e.target&&e.target.id==='trRefresh'){ Object.keys(TR_SB).forEach(k=>{ if(!TR_SB[k].done)delete TR_SB[k]; }); Object.keys(TR_SUM).forEach(k=>{ if(!TR_SUM[k].post)delete TR_SUM[k]; }); fillTodayRes(); } });
+setInterval(()=>{ try{ const p=document.getElementById('paneToday'); if(p&&!p.hidden&&!document.hidden)fillTodayRes(); }catch(e){} },120000);
 
 /* Same-game exposure (2026-11-11). Bets on one game are not separate bets:
    the two quarterbacks' yards and TDs move together (+0.12 / +0.15) and both
