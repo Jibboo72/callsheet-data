@@ -65,6 +65,7 @@ renaming a file breaks every app that reads it.
 | `cfb-backtest.json`, `fcs-backtest.json` | Rating backtest summaries; `cfb-backtest.json` `market` = how much of the model-vs-line gap held up (k ≈ 0) | `backtest_cfb.py` (manual), copied into the ratings file by `export_cfb_ratings.py` | manual | Call Sheet (college "model lean" note) |
 | `games-2025.json`, `roster-2025.json` | Last season | build scripts | frozen | research / prior-season fits |
 | `sync.json` | **Your bets, picks, bankroll and settings**; also `propLog` (Props tracker picks) and, since 2026-12-13, `todayLog` (each day's Today's best lists, saved before kickoff and graded from ESPN; 60 days kept) | the Call Sheet app itself, via the GitHub API with your token (commits named "Call Sheet sync") | seconds after each change | SportsMF, Call Sheet on other devices |
+| `watch.json` | Pending bets (last 8 days) with the teams that decide each one (`lg` + ESPN abbreviation for NFL, ESPN team id for college), for the SportsMF **Game Watch** iPhone widget (since 2026-12-19). Keep `bets[].label/odds/stake/teams` stable | `export_watch.py` (watch.yml), run by each `sync.json` push; college teams come from one ESPN summary call per game | seconds after each sync | Game Watch widget (Claude app on iPhone) |
 | `shared.json` | Read-only snapshot for friends | Call Sheet › Settings › Share (you upload it) | by hand | `share.html` |
 
 Other folders: `experts/` (expert-pick pipeline, see its README), `research/cfbd/`

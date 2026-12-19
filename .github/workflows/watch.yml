@@ -1,0 +1,41 @@
+name: Widget bets
+
+# Writes data/watch.json (your pending bets and the teams that decide them)
+# each time the Call Sheet syncs, for the SportsMF Game Watch widget on your
+# phone. No schedule: it runs on the sync push itself. Its own commit is made
+# with the workflow token, so it doesn't start itself again.
+on:
+  push:
+    branches: [main]
+    paths: ["data/sync.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: widget-bets
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build watch.json
+        run: python export_watch.py data/sync.json data/watch.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          [ -f data/watch.json ] || exit 0
+          git add data/watch.json
+          if git diff --staged --quiet; then
+            echo "No change."
+          else
+            git commit -m "Widget bets $(date -u +%Y-%m-%d\ %H:%M)"
+            for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep $((i*7)); done
+          fi
