@@ -2,19 +2,19 @@
 # Byes: BAL, IND, LV, NYJ.
 # Skipped: RotoWire BtB (Whalen in staff grid). CBS grid page not found; used CBS Week 13 expert-picks article table (Dajani, Dec 4) for Sun/Mon sides; KC-LAR from Prisco/Sullivan/Dubin own columns. Not tracked: Jordan Dajani (CBS), Zach Reger (SBD human).
 game KC-LAR 2026-12-03 17 10
-game DET-ATL 2026-12-06
-game JAX-CHI 2026-12-06
-game CIN-CLE 2026-12-06
-game WAS-TEN 2026-12-06
-game GB-NO 2026-12-06
-game SF-NYG 2026-12-06
-game LAC-TB 2026-12-06
-game MIA-DEN 2026-12-06
-game PHI-ARI 2026-12-06
-game CAR-MIN 2026-12-06
-game BUF-NE 2026-12-06
-game HOU-PIT 2026-12-06
-game DAL-SEA 2026-12-07
+game DET-ATL 2026-12-06 20 12
+game JAX-CHI 2026-12-06 9 27
+game CIN-CLE 2026-12-06 10 27
+game WAS-TEN 2026-12-06 20 27
+game GB-NO 2026-12-06 33 20
+game SF-NYG 2026-12-06 33 23
+game LAC-TB 2026-12-06 12 20
+game MIA-DEN 2026-12-06 10 41
+game PHI-ARI 2026-12-06 38 39
+game CAR-MIN 2026-12-06 17 30
+game BUF-NE 2026-12-06 24 26
+game HOU-PIT 2026-12-06 10 13
+game DAL-SEA 2026-12-07 10 36
 
 # CBS Sports expert ATS table, in the article "NFL Week 13 expert picks, predictions, best bets" (Jordan Dajani), Dec 4 2026 7:35am ET; lines are the table spreads (SportsLine consensus). 13 Sunday/Monday games; KC-LAR is not in the table. Experts: Prisco, Dubin, Wilson, Breech, Sullivan, Richard, Eisenberg. No records printed. Search did not return the cbssports.com/nfl/picks/experts grid page. Pick columns were read from the table layout and checked against Sullivan's own article (12/12 match) and Dubin's (5/5 match). Prisco's BUF-NE side here (BUF) differs from what his score implies in his own column (BUF 29-20 vs -9.5 = NE); the table is used.
 grp CIN-CLE CIN -7 | pete-prisco:CIN jared-dubin:CIN ryan-wilson:CIN john-breech:CLE tyler-sullivan:CLE dave-richard:CLE jamey-eisenberg:CLE
