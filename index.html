@@ -877,7 +877,9 @@ let t; function save(){
     if(!coreOk){
       // Bets and picks are the irreplaceable part. If they won't fit, throw
       // away what can be re-downloaded (and the retired v2 copy) and retry.
-      try{ localStorage.removeItem(REFKEY); localStorage.removeItem(OLD); }catch(e){}
+      // SportsMF shares this browser's storage and keeps its own copy of
+      // data/sync.json there; it re-downloads that, so it goes too (2026-12-20).
+      try{ localStorage.removeItem(REFKEY); localStorage.removeItem(OLD); localStorage.removeItem('smf.csRemote'); }catch(e){}
       coreOk=await store.set(KEY,core);
       if(coreOk){ S.lastRefresh=0; try{ localStorage.removeItem('cs-last-refresh'); }catch(e){} }       // reference data was dropped — re-pull on next open
     }
@@ -3776,7 +3778,7 @@ const WEEK1_START='2026-09-08';
 /* Bump this on every upload — it's the only way to tell from the live app
    whether you're looking at this file or a cached older one. Shown at the
    very bottom of every tab. */
-const BUILD_STAMP='2026-12-13 18:40 UTC';
+const BUILD_STAMP='2026-12-20 19:15 UTC';
 
 /* A home-screen web-clip on iOS can keep running a cached copy of this
    page indefinitely without ever re-checking the server on its own —
