@@ -382,20 +382,6 @@
    "team": "IND"
   },
   {
-   "def_pass": -1.95,
-   "def_rush": 0.23,
-   "defense": -0.86,
-   "off_pass": -5.86,
-   "off_rush": 0.4,
-   "offense": -3.67,
-   "qb": "A.Dalton",
-   "qb_adj": -1.87,
-   "rank": 28,
-   "rating": -4.72,
-   "special": -0.19,
-   "team": "ATL"
-  },
-  {
    "def_pass": 0.45,
    "def_rush": -0.57,
    "defense": -0.06,
@@ -404,10 +390,24 @@
    "offense": -4.38,
    "qb": "S.Rattler",
    "qb_adj": -2.37,
-   "rank": 29,
+   "rank": 28,
    "rating": -4.76,
    "special": -0.32,
    "team": "NO"
+  },
+  {
+   "def_pass": -1.95,
+   "def_rush": 0.23,
+   "defense": -0.86,
+   "off_pass": -5.98,
+   "off_rush": 0.4,
+   "offense": -3.78,
+   "qb": "D.Jones",
+   "qb_adj": -1.99,
+   "rank": 29,
+   "rating": -4.83,
+   "special": -0.19,
+   "team": "ATL"
   },
   {
    "def_pass": -4.51,
