@@ -326,20 +326,6 @@
    "team": "PIT"
   },
   {
-   "def_pass": -2.08,
-   "def_rush": -0.81,
-   "defense": -1.45,
-   "off_pass": -3.69,
-   "off_rush": -1.78,
-   "offense": -2.24,
-   "qb": "J.Hurts",
-   "qb_adj": 0.98,
-   "rank": 24,
-   "rating": -3.66,
-   "special": 0.02,
-   "team": "PHI"
-  },
-  {
    "def_pass": -5.68,
    "def_rush": -0.32,
    "defense": -3.0,
@@ -348,7 +334,7 @@
    "offense": -1.01,
    "qb": "C.Ward",
    "qb_adj": -1.51,
-   "rank": 25,
+   "rank": 24,
    "rating": -4.18,
    "special": -0.17,
    "team": "TEN"
@@ -362,7 +348,7 @@
    "offense": -3.84,
    "qb": "J.Herbert",
    "qb_adj": -0.83,
-   "rank": 26,
+   "rank": 25,
    "rating": -4.46,
    "special": 0.12,
    "team": "LAC"
@@ -376,7 +362,7 @@
    "offense": -4.74,
    "qb": "A.Richardson",
    "qb_adj": -1.97,
-   "rank": 27,
+   "rank": 26,
    "rating": -4.72,
    "special": 0.02,
    "team": "IND"
@@ -390,7 +376,7 @@
    "offense": -4.38,
    "qb": "S.Rattler",
    "qb_adj": -2.37,
-   "rank": 28,
+   "rank": 27,
    "rating": -4.76,
    "special": -0.32,
    "team": "NO"
@@ -404,7 +390,7 @@
    "offense": -3.78,
    "qb": "D.Jones",
    "qb_adj": -1.99,
-   "rank": 29,
+   "rank": 28,
    "rating": -4.83,
    "special": -0.19,
    "team": "ATL"
@@ -418,10 +404,24 @@
    "offense": -3.79,
    "qb": "K.Slovis",
    "qb_adj": -2.39,
-   "rank": 30,
+   "rank": 29,
    "rating": -6.35,
    "special": -0.34,
    "team": "ARI"
+  },
+  {
+   "def_pass": -2.08,
+   "def_rush": -0.81,
+   "defense": -1.45,
+   "off_pass": -6.83,
+   "off_rush": -1.78,
+   "offense": -5.38,
+   "qb": "J.Milton",
+   "qb_adj": -2.16,
+   "rank": 30,
+   "rating": -6.81,
+   "special": 0.02,
+   "team": "PHI"
   },
   {
    "def_pass": -5.59,
