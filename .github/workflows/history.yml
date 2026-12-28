@@ -75,7 +75,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install --quiet pandas lxml requests
+        run: pip install --quiet pandas lxml html5lib beautifulsoup4 requests
       - name: Download opening and closing lines
         run: |
           python run_all.py "${{ github.event.inputs.first_season }}" "${{ github.event.inputs.last_season }}" || true
