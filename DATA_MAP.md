@@ -67,6 +67,9 @@ renaming a file breaks every app that reads it.
 | `sync.json` | **Your bets, picks, bankroll and settings**; also `propLog` (Props tracker picks) and, since 2026-12-13, `todayLog` (each day's Today's best lists, saved before kickoff and graded from ESPN; 60 days kept) | the Call Sheet app itself, via the GitHub API with your token (commits named "Call Sheet sync") | seconds after each change | SportsMF, Call Sheet on other devices |
 | `watch.json` | Pending bets (last 8 days) with the teams that decide each one (`lg` + ESPN abbreviation for NFL, ESPN team id for college), for the SportsMF **Game Watch** iPhone widget (since 2026-12-19). Keep `bets[].label/odds/stake/teams` stable | `export_watch.py` (watch.yml), run by each `sync.json` push; college teams come from one ESPN summary call per game | seconds after each sync | Game Watch widget (Claude app on iPhone) |
 | `shared.json` | Read-only snapshot for friends | Call Sheet › Settings › Share (you upload it) | by hand | `share.html` |
+| `history/odds/*.json.gz` | Every odds pull kept (`odds-2026_<pulled UTC>.json.gz`, `cfb-odds-2026_…`): the live `odds-2026.json` / `cfb-odds-2026.json` are overwritten by each pull. Added files only, since 2026-12-27 | `archive_history.py` (history.yml) | right after each Weekly odds pull / College odds pull / Closing lines run finishes (`workflow_run`), or by hand | research only (line movement, prop closing value) |
+| `history/closing/<league>-<season>/<game id>.json.gz` | Each game's closing prices kept for good (`closing-2026.json` drops games after 21 days). One file per game, never rewritten unless a later capture replaces it | `archive_history.py` (history.yml) | same | research only |
+| `history/lines/nfl_open_close.csv`, `fetch_log.txt` | NFL opening and closing spreads from the sportsbookreviewsonline.com archive (the old backtest source) | `run_all.py` (history.yml, input `job=lines`) | manual, once | research only (`test_vs_open.py` and friends read it from the repo root, so copy it there to run them) |
 
 Other folders: `experts/` (expert-pick pipeline, see its README), `research/cfbd/`
 (raw CFBD pulls, cfbd-research.yml, manual).
@@ -120,6 +123,10 @@ Never put a key in an `index.html` — anything there is public.
   games in `odds-2026.json` / `cfb-odds-2026.json` starting in the next 50 min that
   aren't captured yet, so a quiet run spends nothing. Settings › Data schedule shows
   it as a "loose" job (last runs, no slot table).
+- **History archive (since 2026-12-27):** `history.yml` has no cron. It fires after
+  the odds, college odds and closing-line workflows finish and only adds files under
+  `data/history/` (no SGO credits, no edits to any live file). If you rename one of those three
+  workflows, update its `workflows:` list or the archive stops firing.
 - **Two kickoff clocks for college:** `cfb-2026.json` `kick` is UTC,
   `cfb-ratings-2026.json` `kick` is Eastern. The game strip uses the ratings one.
 - **`sportsmf/index.html` is an old copy of Call Sheet**, not SportsMF. The real

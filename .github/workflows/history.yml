@@ -1,0 +1,96 @@
+name: Save history
+
+# Keeps what the live jobs overwrite or prune, so line movement, opening vs
+# closing prices and prop closing-line value can be studied later.
+#
+#   archive  runs by itself after every odds pull and closing-price run
+#            (nothing is spent: it only copies files already in the repo)
+#   lines    manual, once: downloads NFL opening and closing lines
+#            (sportsbookreviewsonline.com archive) into data/history/lines/
+#
+# It only ever ADDS files under data/history/. No schedule of its own, and it
+# never touches the odds, closing or app files.
+on:
+  workflow_run:
+    workflows: ["Weekly odds pull", "College odds pull", "Closing lines"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "archive = copy the latest odds/closing files; lines = download opening and closing lines"
+        required: true
+        default: "archive"
+        type: choice
+        options: [archive, lines]
+      first_season:
+        description: "lines only: first season"
+        required: false
+        default: "2015"
+      last_season:
+        description: "lines only: last season"
+        required: false
+        default: "2025"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: save-history
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' || (github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'archive') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy new odds pulls and closing prices into data/history
+        run: python archive_history.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/history
+          if git diff --staged --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "History $(date -u +%Y-%m-%d\ %H:%M)"
+            for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep $((i*7)); done
+          fi
+
+  lines:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'lines' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install --quiet pandas lxml requests
+      - name: Download opening and closing lines
+        run: |
+          python run_all.py "${{ github.event.inputs.first_season }}" "${{ github.event.inputs.last_season }}" || true
+          mkdir -p data/history/lines
+          [ -f nfl_open_close.csv ] && cp nfl_open_close.csv data/history/lines/nfl_open_close.csv
+          [ -f fetch_log.txt ] && cp fetch_log.txt data/history/lines/fetch_log.txt
+          cat fetch_log.txt || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/history/lines
+          if git diff --staged --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Opening and closing lines $(date -u +%Y-%m-%d\ %H:%M)"
+            for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep $((i*7)); done
+          fi
