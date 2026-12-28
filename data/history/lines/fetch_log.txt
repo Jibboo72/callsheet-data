@@ -1,0 +1,17 @@
+2015: 249 games, 18 dropped (6.7%)
+2016: 246 games, 21 dropped (7.9%)
+2017: 260 games,  7 dropped (2.6%)
+2018: 262 games,  5 dropped (1.9%)
+2019: 260 games,  7 dropped (2.6%)
+2020: 256 games, 13 dropped (4.8%)
+2021: 265 games, 20 dropped (7.0%)
+2022: FAILED  ImportError: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2023: FAILED  ImportError: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2024: FAILED  ImportError: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2025: FAILED  ImportError: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+
+7 of 11 seasons fetched
+
+wrote nfl_open_close.csv (1798 games)
+  mean abs line move : 1.45 pts
+  no move            : 16.7% of games
