@@ -53,6 +53,13 @@ jobs:
           python-version: "3.12"
       - name: Copy new odds pulls and closing prices into data/history
         run: python archive_history.py
+      - name: Write down expected quarterbacks (NFL odds pulls and manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'Weekly odds pull' }}
+        continue-on-error: true
+        run: |
+          pip install --quiet pandas numpy pyarrow
+          python log_starters.py
+
       - name: Commit
         run: |
           git config user.name "github-actions"
