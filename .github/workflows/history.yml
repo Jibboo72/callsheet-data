@@ -6,7 +6,9 @@ name: Save history
 #   archive  runs by itself after every odds pull and closing-price run
 #            (nothing is spent: it only copies files already in the repo)
 #   lines    manual, once: downloads NFL opening and closing lines
-#            (sportsbookreviewsonline.com archive) into data/history/lines/
+#            (sportsbookreviewsonline.com archive, 2015-2021 only) into data/history/lines/
+#   nfelo    manual, repeatable: saves a dated copy of nfelo's public game file
+#            (opening and closing spreads 2013 onward, plus nfelo's own ratings)
 #
 # It only ever ADDS files under data/history/. No schedule of its own, and it
 # never touches the odds, closing or app files.
@@ -17,11 +19,11 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "archive = copy the latest odds/closing files; lines = download opening and closing lines"
+        description: "archive = copy the latest odds/closing files; lines = old opening/closing lines; nfelo = dated copy of nfelo game file"
         required: true
         default: "archive"
         type: choice
-        options: [archive, lines]
+        options: [archive, lines, nfelo]
       first_season:
         description: "lines only: first season"
         required: false
@@ -92,5 +94,30 @@ jobs:
             echo "Nothing new."
           else
             git commit -m "Opening and closing lines $(date -u +%Y-%m-%d\ %H:%M)"
+            for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep $((i*7)); done
+          fi
+
+  nfelo:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'nfelo' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Save a dated copy of nfelo's game file
+        run: |
+          mkdir -p data/history/lines
+          curl -sS --fail -L -o nfelo_games.csv https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv
+          test $(wc -c < nfelo_games.csv) -gt 100000
+          gzip -9 -n -c nfelo_games.csv > "data/history/lines/nfelo_games_$(date -u +%Y%m%d).csv.gz"
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/history/lines
+          if git diff --staged --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "nfelo game file copy $(date -u +%Y-%m-%d)"
             for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep $((i*7)); done
           fi
