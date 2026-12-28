@@ -8,6 +8,9 @@ on:
     # summer each lands an hour later on the ET clock. Off the hour on
     # purpose: GitHub ran the top-of-the-hour versions 3-6 hours late.
     # No backup runs here -- every run spends SportsGameOdds credits.
+    # Tuesday 6:23am ET -- closest look at the opening numbers (added 2026-12-28 to
+    # time the opener; ~16 SportsGameOdds objects). After the Tuesday data build.
+    - cron: "23 11 * * 2"
     # Wednesday 5:13am ET -- books have posted the new week's lines and props.
     - cron: "13 10 * * 3"
     # Friday 2:53pm ET -- prices you can still act on before Sunday.
