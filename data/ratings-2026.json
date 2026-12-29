@@ -270,20 +270,6 @@
    "team": "CLE"
   },
   {
-   "def_pass": -1.2,
-   "def_rush": 0.85,
-   "defense": -0.18,
-   "off_pass": -2.56,
-   "off_rush": -0.25,
-   "offense": -1.9,
-   "qb": "J.McCarthy",
-   "qb_adj": -0.99,
-   "rank": 20,
-   "rating": -2.18,
-   "special": -0.1,
-   "team": "NYG"
-  },
-  {
    "def_pass": -0.08,
    "def_rush": 0.29,
    "defense": 0.11,
@@ -292,7 +278,7 @@
    "offense": -2.25,
    "qb": "J.Brissett",
    "qb_adj": -1.11,
-   "rank": 21,
+   "rank": 20,
    "rating": -2.2,
    "special": -0.06,
    "team": "BAL"
@@ -306,10 +292,24 @@
    "offense": -2.39,
    "qb": "T.DeVito",
    "qb_adj": -2.59,
-   "rank": 22,
+   "rank": 21,
    "rating": -2.67,
    "special": -0.01,
    "team": "NE"
+  },
+  {
+   "def_pass": -1.2,
+   "def_rush": 0.85,
+   "defense": -0.18,
+   "off_pass": -3.41,
+   "off_rush": -0.25,
+   "offense": -2.75,
+   "qb": "J.Winston",
+   "qb_adj": -1.84,
+   "rank": 22,
+   "rating": -3.03,
+   "special": -0.1,
+   "team": "NYG"
   },
   {
    "def_pass": 1.85,
