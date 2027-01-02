@@ -284,6 +284,20 @@
    "team": "CLE"
   },
   {
+   "def_pass": -1.11,
+   "def_rush": 0.78,
+   "defense": -0.17,
+   "off_pass": -2.53,
+   "off_rush": -0.26,
+   "offense": -1.9,
+   "qb": "J.McCarthy",
+   "qb_adj": -1.01,
+   "rank": 21,
+   "rating": -2.16,
+   "special": -0.1,
+   "team": "NYG"
+  },
+  {
    "def_pass": -0.55,
    "def_rush": 0.05,
    "defense": -0.25,
@@ -292,7 +306,7 @@
    "offense": -2.43,
    "qb": "T.DeVito",
    "qb_adj": -2.6,
-   "rank": 21,
+   "rank": 22,
    "rating": -2.69,
    "special": -0.01,
    "team": "NE"
@@ -306,24 +320,10 @@
    "offense": -3.01,
    "qb": "S.Rattler",
    "qb_adj": -2.02,
-   "rank": 22,
+   "rank": 23,
    "rating": -3.0,
    "special": -0.4,
    "team": "NO"
-  },
-  {
-   "def_pass": -1.11,
-   "def_rush": 0.78,
-   "defense": -0.17,
-   "off_pass": -3.37,
-   "off_rush": -0.26,
-   "offense": -2.74,
-   "qb": "J.Winston",
-   "qb_adj": -1.85,
-   "rank": 23,
-   "rating": -3.0,
-   "special": -0.1,
-   "team": "NYG"
   },
   {
    "def_pass": -1.93,
@@ -368,6 +368,20 @@
    "team": "TEN"
   },
   {
+   "def_pass": -4.77,
+   "def_rush": -0.77,
+   "defense": -2.77,
+   "off_pass": -4.42,
+   "off_rush": 0.46,
+   "offense": -2.18,
+   "qb": "J.Brissett",
+   "qb_adj": -0.39,
+   "rank": 27,
+   "rating": -5.11,
+   "special": -0.16,
+   "team": "ARI"
+  },
+  {
    "def_pass": 0.15,
    "def_rush": -1.41,
    "defense": -0.63,
@@ -376,7 +390,7 @@
    "offense": -4.56,
    "qb": "A.Richardson",
    "qb_adj": -2.21,
-   "rank": 27,
+   "rank": 28,
    "rating": -5.23,
    "special": -0.04,
    "team": "IND"
@@ -390,7 +404,7 @@
    "offense": -3.88,
    "qb": "D.Jones",
    "qb_adj": -1.99,
-   "rank": 28,
+   "rank": 29,
    "rating": -5.34,
    "special": -0.11,
    "team": "ATL"
@@ -404,7 +418,7 @@
    "offense": -3.52,
    "qb": "F.Mendoza",
    "qb_adj": -2.06,
-   "rank": 29,
+   "rank": 30,
    "rating": -6.06,
    "special": 0.07,
    "team": "LV"
@@ -418,24 +432,10 @@
    "offense": -5.55,
    "qb": "J.Milton",
    "qb_adj": -2.06,
-   "rank": 30,
+   "rank": 31,
    "rating": -6.64,
    "special": 0.09,
    "team": "PHI"
-  },
-  {
-   "def_pass": -4.77,
-   "def_rush": -0.77,
-   "defense": -2.77,
-   "off_pass": -6.31,
-   "off_rush": 0.46,
-   "offense": -4.07,
-   "qb": "K.Slovis",
-   "qb_adj": -2.28,
-   "rank": 31,
-   "rating": -7.0,
-   "special": -0.16,
-   "team": "ARI"
   },
   {
    "def_pass": -3.64,
