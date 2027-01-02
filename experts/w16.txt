@@ -1,0 +1,414 @@
+# Week 16 2026. Backfilled in the Fri Jan 1 run (no Dec 25 load was committed). Picks only from articles published before the games. HOU-PHI Thu Dec 24; GB-CHI, BUF-DEN, LAR-SEA Fri Dec 25; CIN-IND, WAS-MIN Sat Dec 26; NYG-DET Mon Dec 28. Finals from data/games-2026.json (cross-checked vs CBS/Winsipedia).
+game HOU-PHI 2026-12-24 17 13
+game GB-CHI 2026-12-25 19 21
+game BUF-DEN 2026-12-25 24 20
+game LAR-SEA 2026-12-25 13 20
+game CIN-IND 2026-12-26 41 23
+game WAS-MIN 2026-12-26 17 10
+game TB-ATL 2026-12-27 26 9
+game CLE-BAL 2026-12-27 20 23
+game LAC-MIA 2026-12-27 22 20
+game ARI-NO 2026-12-27 16 41
+game NE-NYJ 2026-12-27 0 34
+game CAR-PIT 2026-12-27 16 6
+game TEN-LV 2026-12-27 10 16
+game SF-KC 2026-12-27 9 20
+game JAX-DAL 2026-12-27 30 24
+game NYG-DET 2026-12-28 10 17
+# Missing: Fantasy Alarm (Derr, site refuses automated reads); CBS grid (no Week 16 ATS table found; Wilson, Breech, Sullivan, Richard, Eisenberg have no picks); Nick Whalen BtB skipped (in RotoWire grid).
+# Hindsight guard: Prisco column (Dec 26 11:35pm ET) and ESPN guide (Dec 27 6am ET) used only for games kicking off after they ran. Schwab HOU-PHI: heading reads 'Texans (+7) over Eagles' but body backs PHI +7; PHI confirmed by his printed Week 16 record (8-7-1 only works with PHI).
+
+# CBS Sports, 'NFL Week 16 picks: Our experts face off on Texans at Eagles...' (Dajani/Dubin), Dec 24 2026 7:53am ET; DraftKings lines Dec 23; Dubin only, 9 games.
+pick jared-dubin HOU-PHI PHI 7
+pick jared-dubin GB-CHI CHI -3.5
+pick jared-dubin BUF-DEN BUF -3
+pick jared-dubin LAR-SEA SEA -3.5
+pick jared-dubin CIN-IND CIN -7
+pick jared-dubin WAS-MIN MIN -7
+pick jared-dubin SF-KC SF -3
+pick jared-dubin JAX-DAL JAX -3.5
+pick jared-dubin NYG-DET DET -6
+
+# CBS Prisco's Week 16 picks, Dec 26 2026 11:35pm ET; DraftKings; scores for the 10 Sun/Mon games only (read via summarised fetch). 98-121-5 ATS.
+score pete-prisco TB-ATL ATL 27 23
+score pete-prisco CLE-BAL CLE 20 14
+score pete-prisco LAC-MIA LAC 24 23
+score pete-prisco ARI-NO NO 34 33
+score pete-prisco NE-NYJ NE 24 20
+score pete-prisco CAR-PIT CAR 23 22
+score pete-prisco TEN-LV LV 34 32
+score pete-prisco SF-KC SF 24 23
+score pete-prisco JAX-DAL JAX 27 26
+score pete-prisco NYG-DET DET 23 20
+
+# Bleacher Report Expert Week 16 2026 NFL Picks, Dec 24 2026; FanDuel lines Dec 23 4pm ET. ATS standings: Moton 122-99-3, Knox 108-113-3, O'Donnell 105-116-3, Davenport 104-117-3, Gagnon 103-118-3, Sobleski 102-119-3, Hanford 101-120-3.
+grp HOU-PHI HOU -7 | moe-moton:HOU gary-davenport:PHI brad-gagnon:PHI ian-hanford:HOU kris-knox:HOU brent-sobleski:HOU wes-odonnell:HOU
+grp GB-CHI CHI -3.5 | moe-moton:CHI gary-davenport:CHI brad-gagnon:CHI ian-hanford:GB kris-knox:GB brent-sobleski:GB wes-odonnell:GB
+grp BUF-DEN BUF -3 | moe-moton:BUF gary-davenport:BUF brad-gagnon:BUF ian-hanford:BUF kris-knox:DEN brent-sobleski:DEN wes-odonnell:DEN
+grp LAR-SEA SEA -3.5 | moe-moton:LAR gary-davenport:SEA brad-gagnon:SEA ian-hanford:LAR kris-knox:LAR brent-sobleski:LAR wes-odonnell:SEA
+grp CIN-IND CIN -7 | moe-moton:CIN gary-davenport:CIN brad-gagnon:IND ian-hanford:CIN kris-knox:CIN brent-sobleski:CIN wes-odonnell:CIN
+grp WAS-MIN MIN -6.5 | moe-moton:MIN gary-davenport:MIN brad-gagnon:MIN ian-hanford:WAS kris-knox:MIN brent-sobleski:MIN wes-odonnell:WAS
+grp LAC-MIA LAC -4.5 | moe-moton:LAC gary-davenport:MIA brad-gagnon:LAC ian-hanford:LAC kris-knox:MIA brent-sobleski:LAC wes-odonnell:MIA
+grp TB-ATL TB -3 | moe-moton:ATL gary-davenport:TB brad-gagnon:ATL ian-hanford:TB kris-knox:ATL brent-sobleski:ATL wes-odonnell:ATL
+grp ARI-NO NO -5.5 | moe-moton:NO gary-davenport:NO brad-gagnon:ARI ian-hanford:NO kris-knox:NO brent-sobleski:ARI wes-odonnell:ARI
+grp NE-NYJ NYJ -2.5 | moe-moton:NE gary-davenport:NE brad-gagnon:NE ian-hanford:NE kris-knox:NE brent-sobleski:NE wes-odonnell:NE
+grp CAR-PIT CAR -3 | moe-moton:PIT gary-davenport:CAR brad-gagnon:CAR ian-hanford:CAR kris-knox:CAR brent-sobleski:CAR wes-odonnell:PIT
+grp CLE-BAL BAL -2.5 | moe-moton:CLE gary-davenport:CLE brad-gagnon:CLE ian-hanford:CLE kris-knox:BAL brent-sobleski:CLE wes-odonnell:CLE
+grp TEN-LV LV -2.5 | moe-moton:LV gary-davenport:LV brad-gagnon:LV ian-hanford:TEN kris-knox:TEN brent-sobleski:TEN wes-odonnell:TEN
+grp SF-KC SF -3 | moe-moton:SF gary-davenport:SF brad-gagnon:KC ian-hanford:SF kris-knox:SF brent-sobleski:SF wes-odonnell:SF
+grp JAX-DAL JAX -3.5 | moe-moton:DAL gary-davenport:JAX brad-gagnon:JAX ian-hanford:DAL kris-knox:JAX brent-sobleski:DAL wes-odonnell:JAX
+grp NYG-DET DET -6.5 | moe-moton:NYG gary-davenport:DET brad-gagnon:DET ian-hanford:NYG kris-knox:DET brent-sobleski:NYG wes-odonnell:NYG
+
+# Athlon Sports Week 16, Dec 24 2026 7:35am EST; book not named; no records. One line per game; opposite-side lines mirrored.
+pick cory-bonini HOU-PHI HOU -7
+pick luke-easterling HOU-PHI HOU -7
+pick craig-ellenport HOU-PHI HOU -7
+pick doug-farrar HOU-PHI HOU -7
+pick cory-bonini GB-CHI CHI -3.5
+pick luke-easterling GB-CHI CHI -3.5
+pick craig-ellenport GB-CHI CHI -3.5
+pick doug-farrar GB-CHI CHI -3.5
+pick cory-bonini BUF-DEN BUF -3
+pick luke-easterling BUF-DEN BUF -3
+pick craig-ellenport BUF-DEN BUF -3
+pick doug-farrar BUF-DEN DEN 3
+pick cory-bonini LAR-SEA LAR 4.5
+pick luke-easterling LAR-SEA SEA -4.5
+pick craig-ellenport LAR-SEA SEA -4.5
+pick doug-farrar LAR-SEA SEA -4.5
+pick cory-bonini CIN-IND CIN -7.5
+pick luke-easterling CIN-IND CIN -7.5
+pick craig-ellenport CIN-IND CIN -7.5
+pick doug-farrar CIN-IND CIN -7.5
+pick cory-bonini WAS-MIN MIN -6.5
+pick luke-easterling WAS-MIN MIN -6.5
+pick craig-ellenport WAS-MIN MIN -6.5
+pick doug-farrar WAS-MIN MIN -6.5
+pick cory-bonini TB-ATL ATL 3
+pick luke-easterling TB-ATL ATL 3
+pick craig-ellenport TB-ATL TB -3
+pick doug-farrar TB-ATL TB -3
+pick cory-bonini CLE-BAL CLE 2.5
+pick luke-easterling CLE-BAL CLE 2.5
+pick craig-ellenport CLE-BAL CLE 2.5
+pick doug-farrar CLE-BAL CLE 2.5
+pick cory-bonini LAC-MIA LAC -4.5
+pick luke-easterling LAC-MIA LAC -4.5
+pick craig-ellenport LAC-MIA LAC -4.5
+pick doug-farrar LAC-MIA MIA 4.5
+pick cory-bonini ARI-NO NO -6
+pick luke-easterling ARI-NO ARI 6
+pick craig-ellenport ARI-NO NO -6
+pick doug-farrar ARI-NO ARI 6
+pick cory-bonini NE-NYJ NE 3
+pick luke-easterling NE-NYJ NE 3
+pick craig-ellenport NE-NYJ NYJ -3
+pick doug-farrar NE-NYJ NE 3
+pick cory-bonini CAR-PIT CAR -1.5
+pick luke-easterling CAR-PIT CAR -1.5
+pick craig-ellenport CAR-PIT CAR -1.5
+pick doug-farrar CAR-PIT CAR -1.5
+pick cory-bonini TEN-LV TEN 2.5
+pick luke-easterling TEN-LV LV -2.5
+pick craig-ellenport TEN-LV LV -2.5
+pick doug-farrar TEN-LV LV -2.5
+pick cory-bonini SF-KC SF -3
+pick luke-easterling SF-KC SF -3
+pick craig-ellenport SF-KC KC 3
+pick doug-farrar SF-KC SF -3
+pick cory-bonini JAX-DAL JAX -3.5
+pick luke-easterling JAX-DAL JAX -3.5
+pick craig-ellenport JAX-DAL DAL 3.5
+pick doug-farrar JAX-DAL JAX -3.5
+pick cory-bonini NYG-DET DET -6.5
+pick luke-easterling NYG-DET DET -6.5
+pick craig-ellenport NYG-DET NYG 6.5
+pick doug-farrar NYG-DET DET -6.5
+
+# RotoWire NFL Staff Picks Week 16, Dec 23 2026; BetMGM lines. 2026 ATS: Erickson 103-114-7, Pianowski 112-105-7, Whalen 99-118-7, Coventry 109-108-7, Hartitz 107-110-7 (Week 15: 10-6, 7-9, 10-6, 7-9, 7-9).
+grp HOU-PHI HOU -7 | jeff-erickson:PHI scott-pianowski:PHI nick-whalen:PHI jim-coventry:HOU ian-hartitz:HOU
+grp GB-CHI GB 3.5 | jeff-erickson:CHI scott-pianowski:GB nick-whalen:CHI jim-coventry:GB ian-hartitz:GB
+grp BUF-DEN BUF -3 | jeff-erickson:DEN scott-pianowski:BUF nick-whalen:DEN jim-coventry:BUF ian-hartitz:BUF
+grp LAR-SEA LAR 3.5 | jeff-erickson:SEA scott-pianowski:LAR nick-whalen:LAR jim-coventry:LAR ian-hartitz:SEA
+grp CIN-IND CIN -7 | jeff-erickson:IND scott-pianowski:CIN nick-whalen:CIN jim-coventry:IND ian-hartitz:CIN
+grp WAS-MIN WAS 7 | jeff-erickson:MIN scott-pianowski:MIN nick-whalen:MIN jim-coventry:MIN ian-hartitz:MIN
+grp TB-ATL TB -3 | jeff-erickson:TB scott-pianowski:ATL nick-whalen:TB jim-coventry:ATL ian-hartitz:TB
+grp CLE-BAL CLE 3 | jeff-erickson:CLE scott-pianowski:CLE nick-whalen:CLE jim-coventry:CLE ian-hartitz:CLE
+grp LAC-MIA LAC -4.5 | jeff-erickson:LAC scott-pianowski:MIA nick-whalen:LAC jim-coventry:LAC ian-hartitz:LAC
+grp ARI-NO ARI 6.5 | jeff-erickson:NO scott-pianowski:ARI nick-whalen:ARI jim-coventry:ARI ian-hartitz:NO
+grp NE-NYJ NE 2 | jeff-erickson:NYJ scott-pianowski:NE nick-whalen:NE jim-coventry:NE ian-hartitz:NE
+grp CAR-PIT CAR -3 | jeff-erickson:PIT scott-pianowski:PIT nick-whalen:CAR jim-coventry:CAR ian-hartitz:CAR
+grp TEN-LV TEN 2.5 | jeff-erickson:TEN scott-pianowski:TEN nick-whalen:LV jim-coventry:TEN ian-hartitz:TEN
+grp SF-KC SF -3 | jeff-erickson:SF scott-pianowski:SF nick-whalen:SF jim-coventry:SF ian-hartitz:SF
+grp JAX-DAL JAX -3.5 | jeff-erickson:JAX scott-pianowski:JAX nick-whalen:DAL jim-coventry:JAX ian-hartitz:JAX
+grp NYG-DET NYG 5.5 | jeff-erickson:DET scott-pianowski:NYG nick-whalen:NYG jim-coventry:DET ian-hartitz:DET
+
+# Yahoo, Frank Schwab, Dec 23 2026 9:26pm UTC. Season 104-114-6 ATS, last week 8-8. HOU-PHI see top.
+pick frank-schwab HOU-PHI PHI 7
+pick frank-schwab GB-CHI CHI -3.5
+pick frank-schwab BUF-DEN BUF -3
+pick frank-schwab LAR-SEA LAR 3.5
+pick frank-schwab CIN-IND IND 7
+pick frank-schwab WAS-MIN MIN -7
+pick frank-schwab NE-NYJ NE 2.5
+pick frank-schwab CLE-BAL CLE 3
+pick frank-schwab LAC-MIA MIA 4.5
+pick frank-schwab ARI-NO ARI 6.5
+pick frank-schwab TB-ATL TB -3
+pick frank-schwab CAR-PIT CAR -3
+pick frank-schwab TEN-LV LV -2.5
+pick frank-schwab SF-KC SF -3.5
+pick frank-schwab JAX-DAL JAX -3.5
+pick frank-schwab NYG-DET DET -5.5
+
+# Sports Betting Dime AI model (Sascha Paruk), Dec 20 2026 9:36pm EST; DraftKings. 14 games (no JAX-DAL, NYG-DET).
+pick sbd-model GB-CHI CHI -4.5
+pick sbd-model BUF-DEN BUF -3
+pick sbd-model HOU-PHI HOU -8.5
+pick sbd-model LAR-SEA SEA -4.5
+pick sbd-model CIN-IND CIN -7
+pick sbd-model WAS-MIN MIN -7
+pick sbd-model CAR-PIT CAR -1.5
+pick sbd-model CLE-BAL BAL -1.5
+pick sbd-model LAC-MIA LAC -4.5
+pick sbd-model TB-ATL TB -3
+pick sbd-model NE-NYJ NYJ -3
+pick sbd-model ARI-NO NO -5.5
+pick sbd-model TEN-LV LV -2.5
+pick sbd-model SF-KC SF -2.5
+
+# Sportsbook Review, Gary Pearson, Dec 23 2026 11:00am EST (picks submitted Dec 22 7am ET).
+pick gary-pearson LAR-SEA LAR 3.5
+pick gary-pearson BUF-DEN BUF -3
+pick gary-pearson CAR-PIT PIT 3
+pick gary-pearson HOU-PHI PHI 7
+pick gary-pearson GB-CHI GB 3.5
+pick gary-pearson JAX-DAL JAX -3.5
+pick gary-pearson CLE-BAL CLE 2.5
+pick gary-pearson NE-NYJ NE 2.5
+pick gary-pearson CIN-IND CIN -7
+pick gary-pearson WAS-MIN MIN -6.5
+pick gary-pearson LAC-MIA MIA 4.5
+pick gary-pearson TB-ATL TB -3
+pick gary-pearson ARI-NO ARI 5.5
+pick gary-pearson TEN-LV TEN 3
+pick gary-pearson NYG-DET NYG 6.5
+pick gary-pearson SF-KC KC 3
+
+# SI, Iain MacMillan, Dec 24 2026 1:00pm ET; BetMGM.
+pick iain-macmillan HOU-PHI HOU -7
+pick iain-macmillan GB-CHI GB 3.5
+pick iain-macmillan BUF-DEN BUF -3
+pick iain-macmillan LAR-SEA SEA -3.5
+pick iain-macmillan CIN-IND CIN -7
+pick iain-macmillan WAS-MIN WAS 7
+pick iain-macmillan TB-ATL TB -3
+pick iain-macmillan CLE-BAL BAL -3
+pick iain-macmillan LAC-MIA MIA 4.5
+pick iain-macmillan ARI-NO ARI 6.5
+pick iain-macmillan NE-NYJ NYJ -2
+pick iain-macmillan CAR-PIT CAR -3
+pick iain-macmillan TEN-LV TEN 2.5
+pick iain-macmillan SF-KC KC 3
+pick iain-macmillan JAX-DAL JAX -4
+pick iain-macmillan NYG-DET NYG 5.5
+
+# FanSided, Cody Williams, Dec 23 2026 12:09pm EST; FanDuel lines. 97-126-4 ATS.
+pick cody-williams HOU-PHI HOU -7
+pick cody-williams GB-CHI CHI -3.5
+pick cody-williams BUF-DEN BUF -3
+pick cody-williams LAR-SEA SEA -3.5
+pick cody-williams CIN-IND CIN -7.5
+pick cody-williams WAS-MIN WAS 6.5
+pick cody-williams ARI-NO ARI 6.5
+pick cody-williams LAC-MIA MIA 3.5
+pick cody-williams TB-ATL TB -3
+pick cody-williams CLE-BAL CLE 2.5
+pick cody-williams NE-NYJ NE 2.5
+pick cody-williams CAR-PIT CAR -3
+pick cody-williams TEN-LV TEN 2.5
+pick cody-williams SF-KC KC 3
+pick cody-williams JAX-DAL JAX -3.5
+pick cody-williams NYG-DET DET -5.5
+
+# PhillyVoice, Jimmy Kempski: 'Christmas season edition' Dec 24 2026 1:29pm ET (39-42-3 ATS) and 'Sunday-Monday edition' Dec 27 9:31am ET (41-42-3). NE-NYJ printed 'Patriots (-2.5)': sign contradicts (NYJ favored), side kept, line dropped.
+pick jimmy-kempski HOU-PHI PHI 7.5
+pick jimmy-kempski WAS-MIN WAS 7.5
+pick jimmy-kempski CAR-PIT CAR -2.5
+pick jimmy-kempski NE-NYJ NE
+pick jimmy-kempski SF-KC SF -2.5
+pick jimmy-kempski JAX-DAL JAX -3
+pick jimmy-kempski NYG-DET DET -5.5
+
+# The Ringer, Anthony Dabbundo, Dec 24 2026; 2 full-game spread bets (leans/conditionals skipped). Column 58-52-2.
+pick anthony-dabbundo LAC-MIA LAC -3.5
+pick anthony-dabbundo CAR-PIT PIT 3
+
+# Covers, Chris Vasile; BetMGM; page last updated Dec 28 2026 7:30am ET with results (picks read via summarised fetch). Kept: these picks grade 8-7 through Sunday, matching the Week 16 record the page prints.
+pick chris-vasile NYG-DET DET -5.5
+pick chris-vasile HOU-PHI HOU -7
+pick chris-vasile GB-CHI GB 3.5
+pick chris-vasile BUF-DEN DEN 3
+pick chris-vasile LAR-SEA SEA -3.5
+pick chris-vasile CIN-IND CIN -7
+pick chris-vasile WAS-MIN WAS 7
+pick chris-vasile TB-ATL TB -3
+pick chris-vasile CLE-BAL CLE 2.5
+pick chris-vasile LAC-MIA LAC -4
+pick chris-vasile ARI-NO ARI 6
+pick chris-vasile NE-NYJ NE 2
+pick chris-vasile CAR-PIT CAR -3
+pick chris-vasile TEN-LV LV -2.5
+pick chris-vasile SF-KC SF -3
+pick chris-vasile JAX-DAL JAX -3.5
+
+# PFT, Mike Florio, Dec 24 2026 10:55am ET; score predictions (read via summarised fetch).
+score mike-florio HOU-PHI HOU 20 17
+score mike-florio GB-CHI CHI 30 23
+score mike-florio BUF-DEN BUF 27 23
+score mike-florio LAR-SEA SEA 23 20
+score mike-florio CIN-IND CIN 27 10
+score mike-florio WAS-MIN MIN 30 17
+score mike-florio TB-ATL TB 17 13
+score mike-florio CLE-BAL CLE 23 17
+score mike-florio LAC-MIA LAC 23 14
+score mike-florio ARI-NO NO 27 14
+score mike-florio NE-NYJ NE 24 20
+score mike-florio CAR-PIT PIT 16 10
+score mike-florio TEN-LV TEN 24 20
+score mike-florio SF-KC SF 27 17
+score mike-florio JAX-DAL DAL 30 23
+score mike-florio NYG-DET DET 27 20
+
+# NFL.com Week 16 picks; score predictions, FanDuel lines locked Thu Dec 24 3pm ET. 11 games read via summarised fetch. ATS as printed: Kownack 100-122-2, Cersosimo 112-110-2, Parr 101-121-2, Filice 102-120-2, Bergman 118-104-2.
+score jeremy-bergman NYG-DET DET 31 17
+score brooke-cersosimo NYG-DET DET 26 20
+score gennaro-filice NYG-DET DET 34 20
+score bobby-kownack NYG-DET DET 27 21
+score dan-parr NYG-DET DET 30 17
+score jeremy-bergman TB-ATL TB 23 16
+score brooke-cersosimo TB-ATL ATL 22 18
+score gennaro-filice TB-ATL TB 23 17
+score bobby-kownack TB-ATL TB 20 16
+score dan-parr TB-ATL TB 19 17
+score jeremy-bergman CAR-PIT CAR 22 13
+score brooke-cersosimo CAR-PIT CAR 27 21
+score gennaro-filice CAR-PIT CAR 27 17
+score bobby-kownack CAR-PIT CAR 24 17
+score dan-parr CAR-PIT CAR 24 18
+score jeremy-bergman CLE-BAL BAL 16 14
+score brooke-cersosimo CLE-BAL BAL 18 16
+score gennaro-filice CLE-BAL CLE 14 13
+score bobby-kownack CLE-BAL CLE 17 15
+score dan-parr CLE-BAL CLE 20 19
+score jeremy-bergman LAC-MIA MIA 22 21
+score brooke-cersosimo LAC-MIA MIA 20 17
+score gennaro-filice LAC-MIA LAC 20 16
+score bobby-kownack LAC-MIA LAC 20 14
+score dan-parr LAC-MIA LAC 23 20
+score jeremy-bergman ARI-NO ARI 24 20
+score brooke-cersosimo ARI-NO NO 23 17
+score gennaro-filice ARI-NO NO 35 19
+score bobby-kownack ARI-NO NO 26 19
+score dan-parr ARI-NO NO 28 15
+score jeremy-bergman NE-NYJ NE 21 18
+score brooke-cersosimo NE-NYJ NE 22 19
+score gennaro-filice NE-NYJ NYJ 19 16
+score bobby-kownack NE-NYJ NE 24 20
+score dan-parr NE-NYJ NE 20 17
+score jeremy-bergman TEN-LV TEN 31 27
+score brooke-cersosimo TEN-LV LV 24 20
+score gennaro-filice TEN-LV LV 31 27
+score bobby-kownack TEN-LV LV 24 23
+score dan-parr TEN-LV LV 26 22
+score jeremy-bergman SF-KC SF 30 20
+score brooke-cersosimo SF-KC SF 28 23
+score gennaro-filice SF-KC KC 24 23
+score bobby-kownack SF-KC SF 28 24
+score dan-parr SF-KC SF 27 21
+score jeremy-bergman JAX-DAL JAX 41 27
+score brooke-cersosimo JAX-DAL JAX 33 28
+score gennaro-filice JAX-DAL JAX 30 27
+score bobby-kownack JAX-DAL JAX 35 30
+score dan-parr JAX-DAL JAX 31 27
+score jeremy-bergman HOU-PHI HOU 20 14
+score brooke-cersosimo HOU-PHI HOU 22 17
+score gennaro-filice HOU-PHI HOU 20 14
+score bobby-kownack HOU-PHI HOU 20 10
+score dan-parr HOU-PHI HOU 16 10
+score jeremy-bergman GB-CHI CHI 27 23
+score brooke-cersosimo GB-CHI CHI 26 21
+score gennaro-filice GB-CHI CHI 26 19
+score bobby-kownack GB-CHI CHI 30 24
+score dan-parr GB-CHI CHI 28 24
+score jeremy-bergman BUF-DEN DEN 23 20
+score brooke-cersosimo BUF-DEN DEN 24 23
+score gennaro-filice BUF-DEN BUF 33 23
+score bobby-kownack BUF-DEN BUF 27 26
+score dan-parr BUF-DEN BUF 29 24
+score jeremy-bergman LAR-SEA SEA 24 16
+score brooke-cersosimo LAR-SEA SEA 23 20
+score gennaro-filice LAR-SEA SEA 22 21
+score bobby-kownack LAR-SEA SEA 21 20
+score dan-parr LAR-SEA SEA 23 19
+score jeremy-bergman CIN-IND CIN 34 17
+score brooke-cersosimo CIN-IND CIN 38 22
+score gennaro-filice CIN-IND CIN 40 24
+score bobby-kownack CIN-IND CIN 40 21
+score dan-parr CIN-IND CIN 31 18
+score jeremy-bergman WAS-MIN MIN 20 17
+score brooke-cersosimo WAS-MIN MIN 30 18
+score gennaro-filice WAS-MIN MIN 21 17
+score bobby-kownack WAS-MIN MIN 24 16
+score dan-parr WAS-MIN MIN 26 16
+
+# ESPN guide to Week 16, Dec 27 2026 6:00am ET; DraftKings; only the 10 Sun/Mon games (earlier games had kicked off). CAR-PIT no line shown. Partly summarised fetch.
+line TB-ATL TB -3
+score pamela-maldonado TB-ATL ATL 23 20
+score eric-moody TB-ATL TB 24 20
+score seth-walder TB-ATL TB 20 16
+score espn-fpi TB-ATL TB 6.9 0
+line LAC-MIA LAC -4.5
+score pamela-maldonado LAC-MIA LAC 24 21
+score eric-moody LAC-MIA LAC 23 17
+score seth-walder LAC-MIA LAC 26 13
+score espn-fpi LAC-MIA LAC 2.0 0
+line ARI-NO NO -6
+score pamela-maldonado ARI-NO NO 27 23
+score eric-moody ARI-NO NO 27 20
+score seth-walder ARI-NO NO 34 16
+score espn-fpi ARI-NO NO 7.1 0
+line NE-NYJ NYJ -1.5
+score pamela-maldonado NE-NYJ NYJ 23 20
+score eric-moody NE-NYJ NYJ 21 20
+score seth-walder NE-NYJ NE 26 20
+score espn-fpi NE-NYJ NE 1.0 0
+score pamela-maldonado CAR-PIT PIT 23 20
+score eric-moody CAR-PIT CAR 23 20
+score seth-walder CAR-PIT CAR 24 19
+score espn-fpi CAR-PIT CAR 4.0 0
+line CLE-BAL BAL -3
+score pamela-maldonado CLE-BAL CLE 20 17
+score eric-moody CLE-BAL CLE 23 20
+score seth-walder CLE-BAL CLE 24 20
+score espn-fpi CLE-BAL BAL 2.3 0
+line TEN-LV LV -2.5
+score pamela-maldonado TEN-LV LV 31 24
+score eric-moody TEN-LV LV 27 24
+score seth-walder TEN-LV LV 30 27
+score espn-fpi TEN-LV TEN 1.0 0
+line SF-KC SF -3
+score pamela-maldonado SF-KC SF 24 20
+score eric-moody SF-KC SF 27 23
+score seth-walder SF-KC KC 24 23
+score espn-fpi SF-KC SF 2.6 0
+line JAX-DAL JAX -3.5
+score pamela-maldonado JAX-DAL JAX 31 27
+score eric-moody JAX-DAL JAX 31 27
+score seth-walder JAX-DAL JAX 24 20
+score espn-fpi JAX-DAL JAX 0.4 0
+line NYG-DET DET -5.5
+score pamela-maldonado NYG-DET DET 31 23
+score eric-moody NYG-DET DET 31 17
+score seth-walder NYG-DET DET 27 22
+score espn-fpi NYG-DET DET 6.4 0

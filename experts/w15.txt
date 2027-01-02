@@ -2,21 +2,21 @@
 # Missing: Fantasy Alarm (Derr), site refuses automated reads.
 # IND-TEN favorite flipped during the week (TEN -1.5 early, IND -1/-1.5 by Thu); all lines kept, so the median lands on TEN -1.5.
 game SF-LAC 2026-12-17 31 21
-game SEA-PHI 2026-12-19
-game CHI-BUF 2026-12-19
-game CIN-CAR 2026-12-20
-game MIA-GB 2026-12-20
-game JAX-HOU 2026-12-20
-game CLE-NYG 2026-12-20
-game BAL-PIT 2026-12-20
-game NO-TB 2026-12-20
-game IND-TEN 2026-12-20
-game ATL-WAS 2026-12-20
-game NYJ-ARI 2026-12-20
-game DAL-LAR 2026-12-20
-game DEN-LV 2026-12-20
-game DET-MIN 2026-12-20
-game NE-KC 2026-12-21
+game SEA-PHI 2026-12-19 25 17
+game CHI-BUF 2026-12-19 28 34
+game CIN-CAR 2026-12-20 20 45
+game MIA-GB 2026-12-20 7 28
+game JAX-HOU 2026-12-20 16 10
+game CLE-NYG 2026-12-20 13 21
+game BAL-PIT 2026-12-20 13 13
+game NO-TB 2026-12-20 32 20
+game IND-TEN 2026-12-20 14 20
+game ATL-WAS 2026-12-20 22 21
+game NYJ-ARI 2026-12-20 35 14
+game DAL-LAR 2026-12-20 23 30
+game DEN-LV 2026-12-20 31 30
+game DET-MIN 2026-12-20 27 24
+game NE-KC 2026-12-21 23 20
 
 # CBS Sports expert ATS table in "NFL Week 15 expert picks, best bets, odds: Bears or Bills in Buffalo?" (Zachary Pereles), Dec 18 2026 7:51am ET; 15 games, no SF-LAC row. No records printed.
 grp SEA-PHI SEA -11.5 | pete-prisco:SEA jared-dubin:SEA ryan-wilson:SEA john-breech:SEA tyler-sullivan:SEA dave-richard:PHI jamey-eisenberg:SEA
